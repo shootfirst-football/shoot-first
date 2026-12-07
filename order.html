@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24692d">
+<title>Custom Order – Shoot First</title>
+<meta name="description" content="Order a hand-painted Subbuteo team or single figure from Shoot First – any club, any season, or your own Sunday league kit.">
+<style>
+  /* VOICE: friendly workshop order slip. IDEA: a club kit-order sheet. PICTURE: the live painted figure.
+     COLOUR: pitch green, cream paper, lime accent. TYPE: condensed bold headings, system body. LAYOUT: one form column + sticky price slip on desktop. */
+  :root{color-scheme:light;--cream:#f6f1e3;--paper:#fffdf6;--ink:#1c2618;--muted:#646a58;--green:#9cb80c;--green-d:#6f8608;
+    --pitch:#2c7a36;--pitch-d:#24692d;--line:#e2dac2;--err:#b3261e;--r:14px;
+    --cond:"Arial Narrow","Roboto Condensed","Helvetica Neue",system-ui,sans-serif}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-padding-top:16px}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+  button,input,select,textarea{font:inherit;color:inherit}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+  .top{background:repeating-linear-gradient(90deg,var(--pitch) 0 48px,var(--pitch-d) 48px 96px);color:#fff}
+  .bar{max-width:1180px;margin:0 auto;padding:12px max(4vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font:800 16px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none}
+  .brand b{color:#c9e35a}
+  .bar a.back{color:#fff;opacity:.85;font-size:14px}
+  .hero{max-width:1180px;margin:0 auto;padding:18px max(4vw,16px) 26px}
+  .hero h1{margin:0 0 6px;font:800 clamp(32px,6vw,48px)/1.05 var(--cond);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+  .hero p{margin:0;max-width:60ch;opacity:.92}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;background:rgba(0,0,0,.28);border-radius:999px;padding:6px 12px 6px 6px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#c9e35a;color:#132003;font-weight:800;font-size:13px}
+</style>
+<header class="top">
+  <div class="bar"><a class="brand" id="homeLink" href="/">Shoot <b>First</b></a><a class="back" id="backLink" href="/">← Back to shop</a></div>
+  <div class="hero">
+    <h1>Custom order</h1>
+    <p>Hand-painted Subbuteo of any club in any season, or your own Sunday league side. Fill in what you'd like and I'll get back to you by email with a price.</p>
+    <ol class="steps"><li>Send your order</li><li>I confirm the price</li><li>Painted &amp; photographed</li><li>Pay by card, then posted</li></ol>
+  </div>
+</header>
+
+<style>
+  .wrap{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+  @media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start;padding-bottom:60px}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px clamp(16px,3vw,26px);margin-bottom:18px}
+  .card h2{margin:0 0 4px;font:800 24px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+  .card .sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+  .card h3{margin:22px 0 10px;font:700 17px/1.2 system-ui,sans-serif}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+  .choice{position:relative;display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice:has(input:checked){border-color:var(--pitch);background:#f3f8e4;box-shadow:0 0 0 1px var(--pitch)}
+  .choice:has(input:focus-visible){outline:3px solid var(--green);outline-offset:2px}
+  .choice strong{display:block;font-size:16px}
+  .choice small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:2px}
+  .choice>span:not(.ico):not(.price){flex:1}
+  .choice .price{margin-left:auto;flex:none;font-weight:800;white-space:nowrap;color:var(--pitch-d)}
+  .choice .ico{flex:none;width:44px;height:44px;border-radius:10px;background:var(--cream);display:grid;place-items:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+  label.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:15px}
+  label.f small{font-weight:400;color:var(--muted);font-size:13px}
+  .inp{width:100%;min-height:46px;border:1.5px solid #cfc7ad;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;font-weight:400}
+  textarea.inp{min-height:96px;resize:vertical}
+  .inp:focus{outline:none;border-color:var(--pitch);box-shadow:0 0 0 3px rgba(44,122,54,.18)}
+  .inp.bad,.choices.bad .choice{border-color:var(--err)}
+  .errmsg{color:var(--err);font-size:13px;font-weight:600;min-height:0}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg label{cursor:pointer}
+  .seg input{position:absolute;opacity:0}
+  .seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #cfc7ad;background:#fff;font-weight:600;font-size:15px}
+  .seg input:checked+span{background:var(--pitch);border-color:var(--pitch);color:#fff}
+  .seg input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+  .hide{display:none!important}
+  .note{background:#f3eedc;border-radius:10px;padding:10px 12px;font-size:14px;color:#4a4f40;margin-top:14px}
+</style>
+
+<main class="wrap">
+<form id="order" novalidate>
+
+  <!-- ===== What ===== -->
+  <section class="card" id="sec-type">
+    <h2>What would you like?</h2>
+    <p class="sub">Choose a full team or a single personalised figure.</p>
+    <div class="choices" id="typeChoices">
+      <label class="choice"><input type="radio" name="type" value="team" checked>
+        <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24692d" stroke-width="2"><circle cx="6" cy="8" r="2.4"/><circle cx="12" cy="7" r="2.4"/><circle cx="18" cy="8" r="2.4"/><path d="M2.5 19c.5-3 2-5 3.5-5s3 2 3.5 5M8.5 18c.5-3.4 2-5.5 3.5-5.5s3 2.1 3.5 5.5M14.5 19c.5-3 2-5 3.5-5s3 2 3.5 5"/></svg></span>
+        <span><strong>Full team</strong><small>10 outfield players, with an optional goalkeeper and extra players</small></span><span class="price" id="pTeam"></span></label>
+      <label class="choice"><input type="radio" name="type" value="single">
+        <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#24692d" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M7 21c.6-5 2.6-8 5-8s4.4 3 5 8"/></svg></span>
+        <span><strong>Single figure</strong><small>One personalised player in a display box: you, a hero or a gift</small></span><span class="price" id="pSingle"></span></label>
+    </div>
+  </section>
+
+  <!-- ===== Kit ===== -->
+  <section class="card" id="sec-kit">
+    <h2>The kit</h2>
+    <p class="sub">Is it a real club's kit, or your own design?</p>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="kitmode" value="existing" checked>
+        <span><strong>A real team's kit</strong><small>Just tell me the team, season and which kit. I'll match it.</small></span></label>
+      <label class="choice"><input type="radio" name="kitmode" value="custom">
+        <span><strong>Design my own kit</strong><small>Sunday league, five-a-side, your own club. Design it below.</small></span></label>
+    </div>
+
+    <div id="kitExisting">
+      <div class="grid" style="margin-top:18px">
+        <label class="f">Team <input class="inp" name="club" id="club" placeholder="e.g. Manchester United" autocomplete="off"><span class="errmsg"></span></label>
+        <label class="f">Season <input class="inp" name="season" id="season" placeholder="e.g. 1998/99" list="seasons" autocomplete="off" inputmode="text"><span class="errmsg"></span></label>
+      </div>
+      <datalist id="seasons"></datalist>
+      <h3>Which kit?</h3>
+      <div class="seg" id="kitWhich">
+        <label><input type="radio" name="kitwhich" value="Home" checked><span>Home</span></label>
+        <label><input type="radio" name="kitwhich" value="Away"><span>Away</span></label>
+        <label><input type="radio" name="kitwhich" value="Third"><span>Third</span></label>
+        <label><input type="radio" name="kitwhich" value="Other"><span>Other / special</span></label>
+      </div>
+      <label class="f" style="margin-top:14px">Anything specific? <small>Optional: a particular match, cup final kit, or a link to a photo of the kit</small>
+        <input class="inp" name="kitnotes" placeholder="e.g. 1999 Champions League Final, long sleeves"></label>
+      <label class="f gkonly" style="margin-top:14px">Goalkeeper kit <small>Optional: leave blank and I'll use the club's keeper kit from that season</small>
+        <input class="inp" name="gkkit" placeholder="e.g. Schmeichel's green and black"></label>
+    </div>
+
+    <div id="kitCustom" class="hide">
+      <label class="f" style="margin-top:18px">Your team's name <input class="inp" name="customteam" id="customteam" placeholder="e.g. Red Lion FC Sunday XI" autocomplete="off"><span class="errmsg"></span></label>
+      <div class="kd" id="designer"></div>
+    </div>
+  </section>
+
+  <!-- ===== Squad (team) ===== -->
+  <section class="card teamonly" id="sec-squad">
+    <h2>The squad</h2>
+    <p class="sub">A team comes with 10 outfield players. Add a keeper and any extra players here.</p>
+    <h3 style="margin-top:4px">Goalkeeper</h3>
+    <div class="choices" id="gkChoices">
+      <label class="choice"><input type="radio" name="gk" value="none"><span><strong>No keeper</strong><small>Just the outfield players</small></span></label>
+      <label class="choice"><input type="radio" name="gk" value="flick" checked><span><strong>Flicking keeper</strong><small>An outfield-style figure painted as a keeper</small></span><span class="price" data-p="gkFlick"></span></label>
+      <label class="choice"><input type="radio" name="gk" value="rod"><span><strong>Keeper on a rod</strong><small>A proper rod goalkeeper</small></span><span class="price" data-p="gkRod"></span></label>
+      <label class="choice"><input type="radio" name="gk" value="both"><span><strong>Both</strong><small>One flicking keeper and one rod keeper</small></span><span class="price" data-p="gkBoth"></span></label>
+    </div>
+
+    <h3>Extra outfield players</h3>
+    <div class="stepper">
+      <button type="button" class="stp" id="exMinus" aria-label="Remove a player">−</button>
+      <output id="exCount">0</output>
+      <button type="button" class="stp" id="exPlus" aria-label="Add a player">+</button>
+      <span class="stpnote" id="exNote"></span>
+    </div>
+
+    <h3>Players</h3>
+    <p class="sub" style="margin:-4px 0 12px">Set skin, hair and boots for everyone at once, then change individual players if needed. Numbers are optional.</p>
+    <p class="note namesnote" data-names="off">If you want a name on the back of each figure, tick <strong>Names</strong> under Decals in the Finishing touches section below. <button type="button" class="linkbtn addNames">Add name decals now</button></p>
+    <p class="note namesnote" data-names="on">✓ Name decals added. Type each player's surname in the boxes below.</p>
+    <div class="setall">
+      <strong>Set all</strong>
+      <select class="inp" data-all="skin" aria-label="Skin for all players"></select>
+      <select class="inp" data-all="hair" aria-label="Hair for all players"></select>
+      <select class="inp" data-all="boots" aria-label="Boots for all players"></select>
+    </div>
+    <div class="phead" aria-hidden="true"><span>No.</span><span id="nameHead">Surname</span><span>Skin</span><span>Hair</span><span>Boots</span><span>Capt.</span></div>
+    <div id="players"></div>
+  </section>
+  <style>
+    .stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .stp{width:46px;height:46px;border-radius:50%;border:1.5px solid #cfc7ad;background:#fff;font-size:24px;line-height:1;cursor:pointer}
+    .stp:active{transform:scale(.95)}
+    #exCount{min-width:2ch;text-align:center;font:800 26px/1 var(--cond)}
+    .stpnote{color:var(--muted);font-size:14px}
+    .setall{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;align-items:center;background:#f3eedc;border-radius:12px;padding:10px;margin-bottom:10px}
+    .setall .inp{min-height:42px;padding:6px 8px;font-size:15px}
+    .namesnote{margin:0 0 12px}
+    .linkbtn{border:0;background:none;padding:0;color:var(--pitch-d);font-weight:700;text-decoration:underline;cursor:pointer;min-height:32px}
+    .nonames .nm input{display:none}
+    .phead{display:none}
+    .prow{display:grid;grid-template-columns:62px minmax(0,1fr) 56px;grid-template-areas:"no name cap" "skin skin skin";gap:8px;padding:10px 0;border-top:1px dashed var(--line);align-items:center}
+    .prow .inp{min-height:42px;padding:6px 8px;font-size:15px}
+    .prow .no{grid-area:no;text-align:center}
+    .prow .nm{grid-area:name}
+    .prow .trio{grid-area:skin;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .prow .cap{grid-area:cap;display:flex;justify-content:center}
+    .prow .role{font-size:12px;font-weight:700;color:var(--pitch-d);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:2px}
+    .cap input{position:absolute;opacity:0}
+    .cap span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid #cfc7ad;font-weight:800;color:#a39d86;cursor:pointer;background:#fff}
+    .cap input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .cap input:focus-visible+span{outline:3px solid var(--green)}
+    @media(min-width:720px){
+      .phead{display:grid;grid-template-columns:62px minmax(0,1.4fr) repeat(3,minmax(0,1fr)) 56px;gap:8px;font-size:13px;color:var(--muted);font-weight:600;padding:0 0 4px}
+      .prow{grid-template-columns:62px minmax(0,1.4fr) minmax(0,3fr) 56px;grid-template-areas:"no name skin cap"}
+    }
+  </style>
+
+  <!-- ===== Single player ===== -->
+  <section class="card singleonly hide" id="sec-player">
+    <h2>Your player</h2>
+    <p class="sub">The player name goes on the side of the box.</p>
+    <p class="note namesnote" data-names="off" style="margin:0 0 16px">If you want a name on the back of the figure, tick <strong>Names</strong> under Decals in the Finishing touches section below. <button type="button" class="linkbtn addNames">Add name decals now</button></p>
+    <p class="note namesnote" data-names="on" style="margin:0 0 16px">✓ Name decals added. The surname will go on the back of the shirt.</p>
+    <div class="grid">
+      <label class="f">Player name <input class="inp" name="pname" id="pname" placeholder="e.g. Eric Cantona"><span class="errmsg"></span></label>
+      <label class="f">Shirt number <input class="inp" name="pnum" id="pnum" inputmode="numeric" maxlength="3" placeholder="e.g. 7"></label>
+    </div>
+    <h3>Appearance</h3>
+    <div class="grid" id="appearance"></div>
+    <h3>Extras</h3>
+    <div class="grid" id="extras"></div>
+    <label class="choice" style="margin-top:14px"><input type="checkbox" name="pcaptain" value="yes"><span><strong>Captain's armband</strong><small>Light armband on a dark kit, dark on a light kit</small></span></label>
+  </section>
+
+  <!-- ===== Finishing ===== -->
+  <section class="card" id="sec-finish">
+    <h2>Finishing touches</h2>
+    <p class="sub">Decals, bases and the box.</p>
+    <h3 style="margin-top:4px">Decals <span class="pill" id="decalPrice"></span></h3>
+    <p class="sub" style="margin:-4px 0 10px">Printed transfers. One price for any combination. Without decals, numbers are hand-painted.</p>
+    <div class="seg" id="decals">
+      <label><input type="checkbox" name="decal" value="Sponsor"><span>Shirt sponsor</span></label>
+      <label><input type="checkbox" name="decal" value="Numbers"><span>Numbers</span></label>
+      <label><input type="checkbox" name="decal" value="Names"><span>Names</span></label>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <div><h3 style="margin-top:0">Base colour <span class="pill" id="baseName"></span></h3><div id="baseSw"></div></div>
+      <div><h3 style="margin-top:0">Disc colour <span class="pill" id="discName"></span></h3><div id="discSw"></div></div>
+    </div>
+    <label class="f" style="margin-top:18px">Box message <small>Optional: printed on the box with the team name. Great for gifts.</small>
+      <input class="inp" name="boxmsg" maxlength="60" placeholder="e.g. Happy 40th Dad – Champions 1999"></label>
+  </section>
+  <style>
+    .pill{display:inline-block;margin-left:6px;font:600 13px/1 system-ui;color:var(--muted);vertical-align:middle}
+    .sw-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px;max-width:420px}
+    .swb{aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,0,0,.14);cursor:pointer;padding:0;position:relative}
+    .swb[aria-checked="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+    .swb[aria-checked="true"]::after{content:"";position:absolute;inset:33%;border-radius:50%;background:currentColor}
+    .swb:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  </style>
+
+  <!-- ===== Details ===== -->
+  <section class="card" id="sec-details">
+    <h2>Your details</h2>
+    <p class="sub">So I can send your quote and post your order. No payment needed now.</p>
+    <div class="grid">
+      <label class="f">Your name <input class="inp" name="name" id="name" autocomplete="name"><span class="errmsg"></span></label>
+      <label class="f">Email <input class="inp" type="email" name="email" id="email" autocomplete="email" inputmode="email"><span class="errmsg"></span></label>
+      <label class="f">Confirm email <input class="inp" type="email" name="email2" id="email2" autocomplete="email" inputmode="email"><span class="errmsg"></span></label>
+    </div>
+    <h3>Delivery</h3>
+    <div class="seg" id="ship">
+      <label><input type="radio" name="ship" value="uk" checked><span>UK</span></label>
+      <label><input type="radio" name="ship" value="intl"><span>Outside the UK</span></label>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <label class="f" style="grid-column:1/-1">Address <textarea class="inp" name="address" id="address" autocomplete="street-address" placeholder="House, street, town"></textarea><span class="errmsg"></span></label>
+      <label class="f">Postcode <input class="inp" name="postcode" id="postcode" autocomplete="postal-code"></label>
+      <label class="f hide" id="countryWrap">Country <input class="inp" name="country" id="country" autocomplete="country-name"><span class="errmsg"></span></label>
+    </div>
+    <label class="f" style="margin-top:14px">Anything else? <small>Deadlines (e.g. a birthday), special requests, questions</small>
+      <textarea class="inp" name="comments" placeholder="e.g. It's a Christmas present, could it arrive by the 20th?"></textarea></label>
+  </section>
+  <input type="checkbox" name="botcheck" class="hide" tabindex="-1" autocomplete="off">
+</form>
+
+<!-- ===== Summary ===== -->
+<aside id="summary">
+  <div class="slip">
+    <div class="slip-fig" id="slipFigWrap"><canvas id="slipFig" width="104" height="151"></canvas></div>
+    <h2>Your order</h2>
+    <p class="slip-title" id="slipTitle"></p>
+    <dl id="lines"></dl>
+    <div class="total"><span>Estimated total</span><strong id="total">£0</strong></div>
+    <p class="fine" id="fine"></p>
+    <button type="button" class="submit" id="submit">Send order request</button>
+    <p class="fine">You won't pay anything now. I'll email to confirm the price, then send photos of the finished painting and a secure card payment link.</p>
+    <p class="formerr" id="formErr" role="alert"></p>
+  </div>
+</aside>
+</main>
+<style>
+  #summary .slip{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;border-top:6px solid var(--pitch)}
+  @media(min-width:980px){#summary{position:sticky;top:16px}}
+  .slip h2{margin:0;font:800 22px/1.1 var(--cond);text-transform:uppercase}
+  .slip-title{margin:4px 0 12px;color:var(--muted);font-size:14px}
+  .slip-fig{float:right;width:64px;margin:-6px -4px 0 8px}
+  .slip-fig canvas{width:100%;image-rendering:pixelated;display:block}
+  dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:15px;clear:both}
+  dt{color:#3b4134}dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:12px;padding-top:10px}
+  .total strong{font:800 30px/1 var(--cond);font-variant-numeric:tabular-nums}
+  .fine{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .submit{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:var(--green);color:#132003;font-weight:800;font-size:17px;cursor:pointer;box-shadow:inset 0 -3px 0 var(--green-d)}
+  .submit:disabled{opacity:.6;cursor:progress}
+  .submit:focus-visible{outline:3px solid var(--pitch);outline-offset:2px}
+  .formerr{color:var(--err);font-weight:600;font-size:14px;margin:8px 0 0}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+  .mbar span{font-size:13px;opacity:.8;display:block}
+  .mbar strong{font:800 24px/1 var(--cond)}
+  .mbar button{min-height:46px;border:0;border-radius:10px;background:var(--green);color:#132003;font-weight:800;padding:0 18px;cursor:pointer}
+  @media(min-width:980px){.mbar{display:none}}
+  .done{max-width:640px;margin:30px auto 80px;padding:0 16px}
+  .done .card{text-align:left}
+  .done pre{white-space:pre-wrap;background:#f3eedc;border-radius:10px;padding:12px;font-size:13px;max-height:340px;overflow:auto}
+  .done .ref{font:800 28px/1 var(--cond)}
+  .btn2{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #cfc7ad;background:#fff;font-weight:700;cursor:pointer;margin:6px 6px 0 0;text-decoration:none;color:var(--ink)}
+</style>
+<div class="mbar" id="mbar"><div><span>Estimated total</span><strong id="mtotal">£0</strong></div><button type="button" id="mReview">Review &amp; send</button></div>
+<div class="done hide" id="done"></div>
+
+<style>
+  .kd{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .kd-tabs{display:flex;gap:6px;padding:8px;background:#f3eedc;flex-wrap:wrap}
+  .kd-tabs button{border:0;border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;background:transparent;cursor:pointer}
+  .kd-tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .kd-body{display:grid;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:640px){.kd-body{grid-template-columns:200px minmax(0,1fr)}}
+  .kd-stage{background:repeating-linear-gradient(90deg,var(--pitch) 0 30px,var(--pitch-d) 30px 60px);display:flex;align-items:center;justify-content:center;padding:14px;min-height:220px}
+  .kd-stage canvas{height:200px;aspect-ratio:104/151;image-rendering:pixelated;filter:drop-shadow(0 5px 5px rgba(0,0,0,.35));cursor:pointer}
+  .kd-parts{display:flex;border-bottom:1px solid var(--line)}
+  .kd-parts button{flex:1;border:0;background:none;min-height:46px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+  .kd-parts button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
+  .kd-ctrl{padding:4px 14px 14px;max-height:none}
+  .kd-ctrl h4{margin:12px 0 8px;font:800 13px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+  .kd-ctrl h4 span{font:500 13px/1 system-ui;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .kd-pats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+  .kd-pat{flex:none;width:70px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;cursor:pointer;scroll-snap-align:start;line-height:1.15;text-align:center}
+  .kd-pat canvas{width:54px;height:54px;image-rendering:pixelated}
+  .kd-pat[aria-pressed="true"]{border-color:var(--ink);background:#fbf8e8}
+  .kd-ctrl .sw-row{max-width:none;grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}
+  .kd-hint{font-size:12.5px;color:var(--muted);padding:0 14px 12px}
+</style>
+
+<script>
+{
+/* =====================================================================
+   SETTINGS – change prices, links and the form service here
+   ===================================================================== */
+const CONFIG = {
+  // Where orders are sent. Fill in ONE of these:
+  phpUrl: 'https://supervelocita.uno/subbuteo/order-mail.php',          // your own mailer, e.g. 'https://your-webspace.co.uk/order-mail.php'
+  web3formsKey: '',    // or a Web3Forms access key (web3forms.com)
+  formspreeUrl: '',
+  shopUrl: '/',                         // "Back to shop" link
+  kitCreatorUrl: '/kit-creator/',       // link included in emails so you can open the exact kit
+  currency: '£',
+  prices: {
+    team: 50,            // 10 outfield players
+    teamPlayers: 10,
+    extraPlayer: 3,      // each extra outfield player
+    maxExtra: 10,
+    gkFlick: 3,          // flicking (outfield-style) keeper
+    gkRod: 4,            // keeper on a rod
+    teamDecals: 10,      // any combination of sponsor / numbers / names
+    single: 10,
+    singleDecals: 5,
+    customHair: 1.5,
+    postageUK: { team: 4, single: 4 },  // set to null to show "confirmed in quote"
+  }
+};
+const P = CONFIG.prices;
+const money = v => CONFIG.currency + (Number.isInteger(v) ? v : v.toFixed(2));
+
+/* ===================== kit artwork (from the kit creator) ===================== */
+const LAYERS = {"base":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABAklEQVR42u3aURaCIBRFUWH+c6YBZGWmvkvu/dmnZz0FYlkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4o7b24xhjeDQFMVp76tHFybH27Ls42ZG6ONmRujjZkbpHkU2gGQKtLe/IWHKboFlecaYoc8NqgmZaJJiivOMeEzTbMtsUhR+WMsFG1RRlTM/bCRKpPs7HV5xItXE2fYNEqouzeZEgUk2cl3cSli//luX4MLsDCXVNmJ8DCXVumMMCCXXud7tdcXVImKBAdw111kq3VV3IEyUo0L8Eq9gPttQrr3cNEhmoOpyTEnZ7AOBDTFqSRuNwAAAAAElFTkSuQmCC","colours":[{"name":"Black","hex":"#000000","order":9},{"name":"Blue","hex":"#0028bf","order":5},{"name":"Bright Orange","hex":"#ff5300","order":1},{"name":"Green","hex":"#00a87e","order":7},{"name":"Light Blue","hex":"#50c6e7","order":4},{"name":"Maroon","hex":"#ab0003","order":3},{"name":"Red","hex":"#ed2023","order":2},{"name":"White","hex":"#ffffff","order":8},{"name":"Yellow","hex":"#fffc00","order":6}]},"disc":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAc0lEQVR42u3TsREAIAgEQaH/nrEAycVxNyT8G9YCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgR9Edq6pMcyFGxNEjxZmj2z7FmR0pxXnjkwAAAAAAAAAAAACA0Tb+xxvwu4sCvgAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":9},{"name":"Blue","hex":"#0028bf","order":5},{"name":"Bright Orange","hex":"#ff5300","order":1},{"name":"Green","hex":"#00a87e","order":7},{"name":"Light Blue","hex":"#50c6e7","order":4},{"name":"Maroon","hex":"#ab0003","order":3},{"name":"Red","hex":"#ed2023","order":2},{"name":"White","hex":"#ffffff","order":8},{"name":"Yellow","hex":"#fffc00","order":6}]},"shirt":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABKElEQVR42u3bQQ6CMBAFUNp4/yvjxrgwihjA/knfWyuMM/yigMsCAAAAAAAAAMB0WrWC13Vdn8W31q56T4pbtaGMGLAEHRjMtyafsY2RevXUbL3ujG1IUFDDEpMUmyBCBzRyuUlc6rrhZA/JEmeJq3fkJtUiQRJU8+ScUlPXiOzaLHGWuJrpSalRgiSobnoSapUgCaqdntE1S5AEHTsSr7xHU+GWd3SC/tHAvfsYNcw+83D27mtk0npi40c05N0+28N0S9yvH/qKJm1tM2EwMQ+NvH5p+NSYs7/mVnmAsSeca6o97bnM+GSpIRX/oXrmACsdDK4kGBBT/f0k8ZIRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1HcHYgV8RL7N2acAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Pink","hex":"#ffd38e","order":4},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-trim":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAtElEQVR42u3aOw6EMAwFwDj3v/NuAy0SK638yUxN4fDihsdaAAAAAAAAAADQwefyr+cr2eImdYs6b8/4kCaEExNCejxgRAioYFDdgwEAAAAAWB2/mi+N6nnhpATUrUDLnnefeOhf2tqsfmmfejPf1OSZ5V9oP2vPFZU2KPuF3DNVqsvDrWX8358AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADDUF2pge7hs+QWHAAAAAElFTkSuQmCC","colours":[{"name":"Black","hex":"#000000","order":99},{"name":"Blue","hex":"#0785d7","order":99},{"name":"Dark Blue","hex":"#003558","order":99},{"name":"Dark Brown","hex":"#603811","order":99},{"name":"Dark Green","hex":"#00602a","order":99},{"name":"Flesh Pink","hex":"#ffd38e","order":99},{"name":"Gold","hex":"#9f8034","order":99},{"name":"Golden Yellow","hex":"#ffc600","order":99},{"name":"Green","hex":"#7eb200","order":99},{"name":"Grey","hex":"#c3c3c3","order":99},{"name":"Light Blue","hex":"#4fc6e7","order":99},{"name":"Light Brown","hex":"#a4725f","order":99},{"name":"Maroon","hex":"#c4173f","order":99},{"name":"Orange","hex":"#ff6920","order":99},{"name":"Purple","hex":"#730090","order":99},{"name":"Red","hex":"#ed2023","order":99},{"name":"Sandy Yellow","hex":"#d8ae1d","order":99},{"name":"Silver","hex":"#acacac","order":99},{"name":"White","hex":"#ffffff","order":99},{"name":"Yellow","hex":"#fffc00","order":99}]},"shorts":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAuUlEQVR42u3awQqAIBBAQZX+/5ftaHUJitLVmXNB+FpKKiUAAAAAAAAAAAAAAAAAAAAAAAAAAIAmR7nQWms9XXjO+c/ze9mi3lnXBZ9VWTVGlMAlIRACCYRACCQQqwX6cr8SYS9kggRCIIEQqNNDfPQXBRNkghBIoLm/mI78HDJBJgiBUvtTJ8rfOssFOoaZKVKJsOBPjn17PgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwL0dHtAsMFdlzAgAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"short-string":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAhUlEQVR42u3VwQ3AMAgDQGD/nemv6gSR4t5tYDkmVQAAAAAAAAAAAAAAAAAAAAAAAAAAAFyjU4Ls7r6humNyTVo5aSbqHAQtJ66gbzlJi5q0F5e2ovH/KMhqnLj/LEpBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApzwfIxgMhlkwQgAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":1},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":3},{"name":"Pink","hex":"#ffd38e","order":4},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":5},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":6}]},"socks":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAtUlEQVR42u3YwQ2EMAxFwZj+ew4dIJASsM3MGXHYpx9lGQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArsw554pnMjuqRnjyw694x1ei+kIiIna/w4IQSCAEEgiBaBTojetv5iu2BVkQ7QPtPIKyH28WZEH8OtCdI6rCMWZBAtW7KFRZlgUJhEACIRACCZT06l35z+rRPU6XLwoAAAAAAAAAAAAAAAAAAAAA2Z2pDCBKRf8XagAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"boots":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAjklEQVR42u3WQQrAIAwEQCP9/5fTHxSFFpswcw4eXNY4BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACVZGa+MfNnU8wCOtaeDi2a3cOpHtLVNZCVcyIiNOjDcFYu+GmmQqt8EgR0/mmrvJs0CAAAAAAAAAAAAAAAAACAXTejdS/vcUkfiwAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":7},{"name":"Golden Yellow","hex":"#ffc600","order":1},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":3},{"name":"Purple","hex":"#740190","order":17},{"name":"Red","hex":"#ed2023","order":5},{"name":"Sand Yellow","hex":"#d8ae1d","order":8},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":6}]},"shirt-details/chequered":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAA9ElEQVR42u3aQQ7CMAwEwKbi/182F049hEolxE5mrlCp6mIviBwHAAAAAAAAAABUEREx4r3ZnKuFsVpoZ/Zgeg/yzkP+dn32oFrVldZaa/+83gQ9XD9xscrKOw9MUJVPcsYpalU7Z/TrJggBCYh9Omh252TtJBNkxSEgHTS+d7J1Tu/etpigSv/RzLxXK04HUa6DIiIyd87Wv4Mqnw+w4hCQDkpyxqDqGQQTJKCbo/shgr7X9B0rpD3Oxa3aSWU66JcPtNLU+pIgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeegOLwMf4kxcgugAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/diagonalsash-01":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAA6ElEQVR42u3aIRaEMBBEQZL73zmrV+AQ6Z4qiYP/kjY8DwAAAAAAAAAAcJc17YXPOefvA6x19TfYk+O8PRPokjgJkUadoNd7/uJrbk8/PTbo4jgJ9uQ4t5+e0RuUEKc6UPLu1AdK353qQA27M3aD0uLUBWrZncpATbtTF6htd0ZtUHKcikCtV1tFoOarLT7QhDi1G9QSJzZQ++5EB5pytUUGmhanaoMa40QFmrQ7dSeo9fRUBGqOEx+oPY4fFwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAz/AclQ2jlDrZAAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/diagonalsash-02":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAA7klEQVR42u3YMQ4CMRADwEv+/+dQUwANRdaeKalysryWeB4AAAAAAAAAAOAu6/YHnnPO24PXWk0B7UnhfPpNQJeE0xjStQG1nbKRJ+5bSC0t2pMf3xDS9QH9OnXpIY1oUPMejTlxrXu0Uz4kNaRRATXu0bgG+avHHgnIHhUE1LJHoxvUsEc7+eMSWjQ+oPRTF9Gg5JBiTlzqHkVvUEKLogJKPHVxDUoLKfLEJe1RzQZNbVFsQCktim5QQkjxJ256SJUbBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/9AIKT1Q25opgfwAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/foursquare":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABLUlEQVR42u3b0Q6CMAwFUNbw/788X9QHQhSJupad86omSy/tFsBlAQAAAAAAAABgOq3agnvv/bn41tonvzn6/UzWaqHMJrIHsxfOoxOOBFc93KjWNY9wjoS0/axiWK3aSNvuI2eKXmkvilJX005h2509KPmB4JOgKo26qDranOIurkoXhYIJiOoBveueWfefFAEZbUZc6YsjFEhAX797ICDdIyAS383+Zff8aiT23vuIcauDko9jh4Tke2VkLvrIcLaP20etJbJ2xqiC7L0HMfJCWTOMr0wFybaOyFKIV8X4d6EyPUZvVztJXe3Og2O2gJgiIC+NICBdNMHfT96d7GZ/fgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADn3AB7IYhImpuQuQAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/halfhalf":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABJElEQVR42u3bQQ7CIBAFUJn0/lfGjXXRNJEalRl5b6smhM/AWPF2AwAAAAAAAABgOa3agHvv/Tn41tqVz4y+P5OtWiiriezBnIWzV8JIcNXDjWpVs4czEtLxtYphtWpb2vEceWfSK51FUWo1nUxse3AGJW8IrgRVaauLqlubLu7PVamiMGEConpAr6pn1fMnRUC2Nltc6cURJkhAH396ICDVIyASB1SxemaNWQUlX1BLBzTSgMyu9sjcmc3s4I4/t88aS2RdvbMm5OwexMyFsmXYYrJMSKZgUl27unJL5xcVnOnLcVu146ryhEKbLSAE5F4cAqLuvxv8rgQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADfdgfMjIw2fN/wOwAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#740190","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/horiz":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABfElEQVR42u3by3JCIQwAUMP4/79MN21XPrjTAomcs3RUmIQLAfF2AwAAAAAAAADgOFGtw733/tv5iJj1mSxa1eTs/A4GAz0S7NH3MWGkvwv+lSRag/6QnFfrxrvgXvlsxvWpVX+a4tvo69XWovjkguBSIJJWd3FC5VYxMWWmuJkBrLAnahXK5hmBfPad2crye9YpbfXozlo0ROZ1ZlWSdrdfpkhYHajMiSm1UZ0RtBVtlC8Sni3IOwL1qM0MBUPL/MSsSNSzdrIUDXFqYVClXyWCMWs0j7azc9CkL7NXHPWMJKb33resjScfkF59snYkqGU/0ll9Fvdq2tsxgFrGae0nSKuquEfVXJYzufjETejMaXZ1X1uWDaHkJJrisu7aM/52FJUuiJzYn3uWkZnt6cmyLsZJt0qr/dxd6urvfwa00v3sUnezTyRBLi7mWJOq/e0EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1voCemcQLZn/b4UAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/horizontal-band":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAd0lEQVR42u3UQQ0AMAgEQcC/Z2qiDwgzCko21wgAAAAAAAAAAAAAAAAAuCi3PLS7+/vxmePvr6txtiifiEBj17NhmRYkEAIJhEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAoPCp0QBkleDvkAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/ribstripe":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAmUlEQVR42u3YsQ3AMAgEQGD/nZMmRfrEBfq7ASzLbwNyFQAAAAAAAAAAAAAAAAAAABxzPbbsd7YcauqFmk03PzH0KQRESECJvWjSJjgBHdDdvWFNLyiwzBkSBEREQO+e8bXMbek/XpCADBeV/CvtFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAvN1QRK/9lnzwvAAAAAElFTkSuQmCC","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/shoulderstripes":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAA8klEQVR42u3YQQ6DMAwEQGL1/19Ob1XV0gsCasczdyIr1hrDtgEAAAAAAAAA0M6oVvCcc76KH2Nc9UwWj2pN+UeDJehAY45c7q/zMjdqVGrOmRf5eX7WJkXH5uydd+YYXb5Bd42gCu+gyJ6eqy/x/fyMKYrOzbl6Y1x6xN3ZnMyjLlb81lmpluieHmt2oa/7jAtDGCe5a4vuoy37qAvpyV1jSE/uWqL7YpA9RSX+xXVOUUhP7hRJUPIUhfTw1aAK67UlwagDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYN8TRKt4LGkj+fsAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/sleeves":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABH0lEQVR42u3ZQQ6CMBAFUNt4/yvXjbggQiEGO0PfWyrIpNNfm/J4AAAAAAAAAAAwnZKt4NZa+xRfSrnqniie2ZoyosESdKIxy6Au3/UGeX3d3m9GVDM2pzfgW835R0KnSNCZWd4b3G/3bd0TMUlhE3R4hr0d/TzbRqFkTs8VG49ozat33a1lruFWS9wvS2OGOqv0xK6lmukSFHbG7jU/Soqq5SR2bdNuEixxydMTpUYJkqC86YlQqwRJUO70jK5ZgiQof3rs4gYe8xx9xqgjp+oMrv+skeeBJeIf7qgBWdcV4aC2OqE+/hp9ylfeEWctG42ywwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgFBe2DaUKUVMu/EAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/thickstripe":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAhklEQVR42u3TsQ0AIAwDQQux/8phCQpC7mp3LycAAAAAAAAAAABMUVV1Y/Oy9XOk7nGSZE95kgchkEAIhEACIRACCYRAAiEQAgmEQAIhEAIJhEAIJBACCYRACCQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0N4B5gMUKf15lTEAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/v":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAA10lEQVR42u3XwQ6CMBRFQer///NzY1wptkSwt87sSKAh7yS0bBsAAAAAAAAAADCXNvsLVlU9X7a1NuuaZ7mlxHl1PcuafxuoZ8BXPSvQyYNOjDN9oL39YWTge/fag34cKTlOzCfuaKT0OFF70GikFeLEHRJ6I60SJ+JH9ZsnsrQ4scfsI4NOjBMbaHTgqXGiA/UOPjlOfKBPAdLjLBHoXYgV4iynHkwCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALnYHKmhcHb/rE94AAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"shirt-details/vertstripe":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAABPElEQVR42u3b0Q6CMAwFUNb4/788X4hPqJBg1tpzHk0kC3ct1em2AQAAAAAAAADQzqi24DnnfC1+jPGr92TxqBjMHdepElRULv8zod0VrICu9ua9Aj4FUK1aSre4dyHN3bcgVdCiVjZ2Z1+v1vqiy3BQNaToGk6VkKJzOBVCiu7hZA8pKo3UHUX26vlVOEfXzVhFsTVWoTKjY/VUehZF58GgQqsL7Sd3qwutLXerCzcid6sLk1XujRSq53sVrVxnZDs6UMHb+gO7o5Cyf2hctb7W3yRU2DyRYSdmqZ6jcX/12iJDu1j9IL56XN6ixR3dhNUhZQomzTMo403xsyuHcv83xd0ZYKXNYMwWEK3+flLpyAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADqeAJwHahTBiZ4GgAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#740190","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"short-details/bottomstripes":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAd0lEQVR42u3SuQ3AMAwDQDP77ywvECDwUwjBXU02lMYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYVlW1mz/pdpO/HChJbva7eNp+zsJgb9nTPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwLcJMyQYBGvuU08AAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Pink","hex":"#ffd38e","order":4},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"short-details/sidestripes":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAuElEQVR42u3YQQ6AIAwEwJb//7ke9a4xtMw8gJgsS8EIAAAAAAAAAAAAAAAAAAAAAAAAAACAW3b50KqqiIjMzLdrvF3nT+uo3dgklHYBPXf+zmse36CODXDECQgBIaCuc0yDBMTogL74g9D5LaRBAkJAg29yGiSgvYf47heF5UjSIAQ0t5Xr5PnTYQ454jSI0QGdfIPTIDxUAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAyS5HgjAoJ48ooAAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Pink","hex":"#ffd38e","order":4},{"name":"Purple","hex":"#740190","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"short-details/topstripes":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAc0lEQVR42u3TwQ0AIAgEQS+x/5axBh8+wJkKyG1YCwAAAAAAAAAAAAAAAAAAAAAAAAAAeK2qqsutu+uoSTI1SstAUwa/lR8C3X4bAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQ0wH/GxP+htEKRwAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#010101","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"sock-details/middle stripe":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAc0lEQVR42u3SMQ4AIAgEMPH/f8bRzbgQMWl3Eo5jDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4FZ0XzAz8xggIirnX5vtP6jwgN3L+aIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAtgUyRAgO+6GhJwAAAABJRU5ErkJggg==","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":13},{"name":"Dark Blue","hex":"#003558","order":14},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#4fc6e7","order":15},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"sock-details/stripes":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAnklEQVR42u3YQQqAMAwEwEb8/5fjB4QKVprgzNn2kKW6dQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPipzMwVz1R2dg9gxT4REVVncDiHtQlIQABw3zC733VmFblzxW5REr4cYPVwtDg1u/brsftvIAA1e9/35GkLe7NWSUBAAAAAAAAAAAAAAAAAAAAAAAAAbHIBOi8oC1fEBEsAAAAASUVORK5CYII=","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":14},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":8},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":13},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":7},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"sock-details/top stripe":{"mask":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAAhElEQVR42u3WQQrAMAgEwGz//2f7g0IhaSqZOYsHF9ExAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBJVdWMmj+7uobwZvAzeuyS7huSJKt72CAEJCAE1Ol2HPEkfPFsnBAyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA73YyFI/mJJKZjAAAAAElFTkSuQmCC","colours":[{"name":"Black","hex":"#000000","order":16},{"name":"Blue","hex":"#0785d7","order":13},{"name":"Dark Blue","hex":"#003558","order":15},{"name":"Dark Brown","hex":"#603811","order":10},{"name":"Dark Green","hex":"#00602a","order":11},{"name":"Flesh Pink","hex":"#ffd38e","order":4},{"name":"Gold","hex":"#9f8034","order":7},{"name":"Golden Yellow","hex":"#ffc600","order":6},{"name":"Green","hex":"#7eb200","order":12},{"name":"Grey","hex":"#c3c3c3","order":18},{"name":"Light Blue","hex":"#50c6e7","order":14},{"name":"Light Brown","hex":"#a4725f","order":9},{"name":"Maroon","hex":"#c4173f","order":2},{"name":"Orange","hex":"#ff6920","order":1},{"name":"Purple","hex":"#730090","order":17},{"name":"Red","hex":"#ed2023","order":3},{"name":"Sandy Yellow","hex":"#d8ae1d","order":8},{"name":"Silver","hex":"#acacac","order":19},{"name":"White","hex":"#ffffff","order":20},{"name":"Yellow","hex":"#fffc00","order":5}]},"static/01-blank":"data:image/png;base64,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","static/08-shading":"data:image/png;base64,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","static/09-skin-white":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JQAAgIMAAPn/AACA6QAAdTAAAOpgAAA6mAAAF2+SX8VGAAAEWklEQVR42uydv0+TQRyH721YWFgxMkpYmg4Snbo6kECiidX0LwAH/QNIYBGifwAsNDGOEqmJGkg6uHaigcF0IThKZGGQgfEc2mvvffvaQtv3fvV5kgahwbwvz/u5+969d28jKaUAd5kK4iyOttOvsuWNyPdTywUrZ9B7CLIsJxBJ/icocHJBpyeAFJGgSa/ioiibQkoebnW/WXze+vr3T+vred3IcZgYovifoPli37er9SYJssrMve6/E8lRcl7tfkeQNS7P6INcpvp5XwghROllObVZ+3H6izLbJqViXpSK+Z6fKZ48fIAgq8wVWi+9YJgrxBKFIAtEK5utuvn3z9ZrdqH7pvpZm73acYQgh8pu30vr2IWY9WArq4GqNmCVyeJA9UHVelO8eL+f2QGYGKhOhRSeZLFAghxIUCdFc4VYvxPrpzxOUFh9kFbRVWoNqjgXOFgvy2q9KcT0TKuSm54RlVpDnJxfiLWlx97fUfW6iVMFwqCZg6zKbIqEOxQHSpKaOSgV80E0c0GV2X0HtBQJlmcUDMshQR5AggBBCAIEIQgQBAhCECAIQYAgQBCCAEGAIASFhY1FKAi6JQfrZUmCHJezOH8/fEG2rsRhj/VgvSzT9iCZYsrWiWe5qH1cF1FHSsqy4mATpE5aXZ1Oy9E3h1nC6Kqe5Bo2fUWoK4mKHaMup52gSq0h1na/RUJMwKoevW13ZR11bC2dpWbNvqBEs3F1fePUNsWYpNmF1stSU5ezLUdvMlyiI+nkS1eUEGJ16VGYgjptu77ZVwgn5aQmSWPv9VMZZoLUQ4+0DtcLVIombSbB5fSkpkhdYEELal+N3u3d0VJksh8yIkgebsnk1edDenpSdHnWKXJM9UNWmjhvd75p4yJTKcrZaia8xuCYKHNBaVsUfWreepo5LUWVN89kOAlqP3gvlOcXBFvF+Zie/6XIRD9kRpDlKXsSBJ4KOtqWnfQ4MHWfyZAh40Ih+wSp6Xrwo4kzOROc2ZDB4JwcfdBdMTxhmr2gy7PYHFYwGDqf7AWp4iCUIkFdcIYG3Zmv6tE/u8fV29vD9ENKzurO18hrQTxMiSKBMhsQBAhCECBo8nD+scz95u5Ozi8GrukeNPfn+rjMeUH97lpW602xVzu+/e8nNmL5cPvdnwebp+zVoQ9ySY66r9SWM9SHOFncRhK2IHXDL7Gu7ja78np2KChJnojysoob+iPQtL0+lQ8fqeLGQbSyGcnTwthmJas7b8XV9Y0XFZyRBEkpR34lP9Xxrv+3TqmY71R2Ix8XTZyI3U8aqXlLKb9NLN0duQUxdSWMQ5Iup/TuUzSKaCGEEMsbEYJg8qo4BAGCAEEIAgQhiD8BggBBCAIEAYIQBAhCECAIEIQgQBAgCEGAIAQBggBBCAIEIQgQBAhCECAIEIQgQBCCAEGAIAQBghAECAIEIQgQBAhCECAIQYAgQBCCAEEIAgQBghAECAIEIQgQhCBAEAzi3wBAVBqkPauDBgAAAABJRU5ErkJggg==","static/10-hair-black":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAACXCAYAAAD52B5tAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAAB6JQAAgIMAAPn/AACA6QAAdTAAAOpgAAA6mAAAF2+SX8VGAAABZElEQVR42uzWoW4CQRSG0X8JDkGqQGChhvQFCIaEpybBEF6A1LRYRKsIAr0oHGQlzOR8dtXkzN07Tdu20fvWr+EQy9nk4S3b/Z6a0s/WqxWn6xugF+Pcm44+ikaq4hf3Of/KYrVOkuy3myTJz/chSTIeDoo+W1PqI2E5m7T3HdM1SX+Xa47/58YEvahnj4EadlAVQF1wJe+hXmQHyQQBEiABAiRAgARIgAAJkAABEiBAAiRAgAQIkAAJECABEiBAAgRIgAQIkAABEiABAiRAAgRIgAAJkAABEiBAAiRAgARIgAAJECABEiBAAgRIgAQIkAAJECABAiRAAgRIgAAJkAABEiABAiRAgARIgAAJECABEiBAAiRAgAQIkAAJECABEiBAAgRIgAQIkAABEiABAiRAAgRIgAAJkAABEiBAAiRAgARIgAAJECABEiBAAgRIgAQIkAAJECABAiRA6ugGAAD//wMAyS4s8Zl6pYgAAAAASUVORK5CYII=","static/11-outline":"data:image/png;base64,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"};
+const byOrder=(a,b)=>a.order-b.order;
+const KIT = LAYERS['shirt'].colours.slice().sort(byOrder).map(c=>({name:c.name==='Pink'?'Flesh Pink':c.name,hex:c.hex}));
+const BASEPAL = LAYERS['base'].colours.slice().sort(byOrder).map(c=>({name:c.name,hex:c.hex}));
+const DISCPAL = LAYERS['disc'].colours.slice().sort(byOrder).map(c=>({name:c.name,hex:c.hex}));
+const PATTERNS = {
+  shirt:[['none','Plain'],['vertstripe','Stripes'],['horiz','Hoops'],['halfhalf','Halved'],['foursquare','Quartered'],['chequered','Chequered'],
+         ['sleeves','Sleeves'],['v','V'],['diagonalsash-01','Sash Right'],['diagonalsash-02','Sash Left'],['thickstripe','Thick Stripe'],
+         ['horizontal-band','Band'],['ribstripe','Rib Stripes'],['shoulderstripes','Shoulder Stripes']],
+  shorts:[['none','Plain'],['sidestripes','Side Stripes'],['topstripes','Top Stripes'],['bottomstripes','Bottom Stripes']],
+  socks:[['none','Plain'],['top stripe','Top Stripe'],['middle stripe','Middle Stripe'],['stripes','Stripes']]
+};
+const PALS = {shirt:KIT,spc:KIT,trim:KIT,shorts:KIT,shpc:KIT,string:KIT,socks:KIT,sopc:KIT,boots:KIT,base:BASEPAL,disc:DISCPAL};
+const PATKEYS = {sp:'shirt',shp:'shorts',sop:'socks'};
+const KEYORDER = ['shirt','sp','spc','trim','shorts','shp','shpc','string','socks','sop','sopc','boots','base','disc'];
+
+const imgs={}, tint=new Map(), bbox={}, alpha={};
+const loadImg=(k,src)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{imgs[k]=i;res()};i.onerror=rej;i.src=src;});
+function tinted(layer,hex){
+  const k=layer+'|'+hex; let c=tint.get(k); if(c) return c;
+  c=document.createElement('canvas');c.width=104;c.height=151;const x=c.getContext('2d');
+  x.drawImage(imgs[layer],0,0);x.globalCompositeOperation='source-in';x.fillStyle=hex;x.fillRect(0,0,104,151);tint.set(k,c);return c;
+}
+const hexOf=(key,s)=>{const p=PALS[key];return (p.find(c=>c.name===s[key])||p[0]).hex;};
+function drawFigure(ctx,s){
+  ctx.clearRect(0,0,104,151);
+  const T=(l,k)=>ctx.drawImage(tinted(l,hexOf(k,s)),0,0);
+  T('base','base');ctx.drawImage(imgs['static/09-skin-white'],0,0);ctx.drawImage(imgs['static/10-hair-black'],0,0);
+  T('boots','boots');T('disc','disc');T('shirt','shirt');
+  if(s.sp!=='none')T('shirt-details/'+s.sp,'spc');
+  T('shorts','shorts');if(s.shp!=='none')T('short-details/'+s.shp,'shpc');
+  T('shirt-trim','trim');T('short-string','string');T('socks','socks');
+  if(s.sop!=='none')T('sock-details/'+s.sop,'sopc');
+  ctx.drawImage(imgs['static/11-outline'],0,0);ctx.drawImage(imgs['static/08-shading'],0,0);
+}
+function analyse(layer){
+  const c=document.createElement('canvas');c.width=104;c.height=151;const x=c.getContext('2d');x.drawImage(imgs[layer],0,0);
+  const d=x.getImageData(0,0,104,151).data,a=new Uint8Array(104*151);let x0=104,y0=151,x1=0,y1=0;
+  for(let i=0;i<a.length;i++)if(d[i*4+3]>0){a[i]=1;const px=i%104,py=(i/104)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py;}
+  alpha[layer]=a;bbox[layer]=[x0,y0,x1-x0+1,y1-y0+1];
+}
+function thumb(canvas,s,crop){
+  const t=document.createElement('canvas');t.width=104;t.height=151;drawFigure(t.getContext('2d'),s);
+  const [x,y,w,h]=bbox[crop],side=Math.max(w,h)+6,sc=Math.max(1,Math.floor(54/side));
+  canvas.width=canvas.height=side*sc;const g=canvas.getContext('2d');g.imageSmoothingEnabled=false;
+  g.drawImage(t,Math.round(x+w/2-side/2),Math.round(y+h/2-side/2),side,side,0,0,side*sc,side*sc);
+}
+function encodeKit(s){return 'k='+KEYORDER.map(k=>PATKEYS[k]?PATTERNS[PATKEYS[k]].findIndex(p=>p[0]===s[k]):PALS[k].findIndex(c=>c.name===s[k])).join('.');}
+function decodeKit(h,base){
+  const m=/k=([\d.]+)/.exec(h||'');if(!m)return null;const v=m[1].split('.').map(Number),s={...base};
+  KEYORDER.forEach((k,i)=>{const n=v[i];if(!(n>=0))return;if(PATKEYS[k]){const p=PATTERNS[PATKEYS[k]][n];if(p)s[k]=p[0];}else{const c=PALS[k][n];if(c)s[k]=c.name;}});
+  return s;
+}
+const lum=hex=>{const n=parseInt(hex.slice(1),16);return(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255;};
+const contrast=name=>{const c=KIT.find(k=>k.name===name);return c&&lum(c.hex)>0.6?'Black':'White';};
+const patLabel=(g,v)=>(PATTERNS[g].find(p=>p[0]===v)||['',''])[1];
+
+/* ===================== form option lists ===================== */
+const SKIN=['White','Brown','Dark Brown'];
+const HAIR=['Black','Brown','Light Brown','Ginger','Blonde','Grey','Bald'];
+const BOOTS=['Black','White','Red','Blue','Green','Yellow','Purple','Gold','Silver'];
+const ACC=['None','Black','White','Red','Blue','Green','Yellow','Purple','Gold','Silver'];
+const opts=(arr,sel)=>arr.map(v=>`<option${v===sel?' selected':''}>${v}</option>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===================== state ===================== */
+const form=document.getElementById('order');
+const kits={
+  outfield:{shirt:'Red',sp:'none',spc:'White',trim:'White',shorts:'White',shp:'none',shpc:'Red',string:'Red',socks:'Red',sop:'top stripe',sopc:'White',boots:'Black',base:'Black',disc:'White'},
+  gk:{shirt:'Green',sp:'none',spc:'Black',trim:'Black',shorts:'Black',shp:'none',shpc:'Green',string:'Green',socks:'Green',sop:'none',sopc:'Black',boots:'Black',base:'Black',disc:'White'}
+};
+let base='Black',disc='White',extra=0;
+let players=[]; // {role,no,name,skin,hair,boots}
+let captain=-1;
+
+const val=n=>{const el=form.elements[n];if(!el)return'';if(el instanceof RadioNodeList)return el.value;if(el.type==='checkbox')return el.checked?el.value:'';return el.value.trim();};
+const type=()=>val('type'), kitmode=()=>val('kitmode'), gk=()=>val('gk');
+const hasNames=()=>!!form.querySelector('input[name=decal][value=Names]:checked');
+const decals=()=>[...form.querySelectorAll('input[name=decal]:checked')].map(i=>i.value);
+
+/* ===================== designer ===================== */
+const D={slot:'outfield',part:'shirt',el:document.getElementById('designer')};
+function buildDesigner(){
+  const showSlots=type()==='team'&&gk()!=='none';
+  if(!showSlots)D.slot='outfield';
+  const parts=[['shirt','Shirt'],['shorts','Shorts'],['socks','Socks']];
+  D.el.innerHTML=`${showSlots?`<div class="kd-tabs" role="tablist">${[['outfield','Outfield kit'],['gk','Goalkeeper kit']].map(([k,l])=>`<button type="button" role="tab" data-slot="${k}" aria-selected="${D.slot===k}">${l}</button>`).join('')}</div>`:''}
+  <div class="kd-body"><div class="kd-stage"><canvas width="104" height="151" id="kdFig" aria-label="Kit preview" role="img"></canvas></div>
+  <div><div class="kd-parts" role="tablist">${parts.map(([k,l])=>`<button type="button" role="tab" data-part="${k}" aria-selected="${D.part===k}">${l}</button>`).join('')}</div>
+  <div class="kd-ctrl" id="kdCtrl"></div></div></div>
+  <p class="kd-hint">Tap the player to jump to a part. Boots, base and disc colours are chosen further down the form.</p>`;
+  D.el.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{D.slot=b.dataset.slot;buildDesigner();});
+  D.el.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{D.part=b.dataset.part;buildDesigner();});
+  const fig=D.el.querySelector('#kdFig');
+  fig.onclick=e=>{
+    const r=fig.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*104),y=Math.floor((e.clientY-r.top)/r.height*151);
+    const order=[['socks','socks'],['shorts','short-string'],['shorts','shorts'],['shirt','shirt-trim'],['shirt','shirt']];
+    for(const rad of [0,1,2,3])for(const [p,l] of order)for(let dy=-rad;dy<=rad;dy++)for(let dx=-rad;dx<=rad;dx++){
+      const px=x+dx,py=y+dy;if(px>=0&&py>=0&&px<104&&py<151&&alpha[l][py*104+px]){if(D.part!==p){D.part=p;buildDesigner();}return;}}
+  };
+  renderDesigner();
+}
+function slotState(slot){const s={...kits[slot],base,disc};const pl=players.find(p=>slot==='gk'?p.role!=='Outfield':p.role==='Outfield');s.boots=(type()==='single'?val('pboots'):pl&&pl.boots)||'Black';return s;}
+function renderDesigner(){
+  const fig=D.el.querySelector('#kdFig');if(!fig)return;
+  drawFigure(fig.getContext('2d'),slotState(D.slot));
+  const k=kits[D.slot],ctrl=D.el.querySelector('#kdCtrl');
+  const cfg={shirt:[['shirt','Shirt colour'],['sp','Pattern','shirt'],['spc','Pattern colour'],['trim','Collar & cuffs']],
+             shorts:[['shorts','Shorts colour'],['shp','Pattern','shorts'],['shpc','Pattern colour'],['string','Waistband']],
+             socks:[['socks','Socks colour'],['sop','Pattern','socks'],['sopc','Pattern colour']]}[D.part];
+  const pk={sp:'spc',shp:'shpc',sop:'sopc'}, bk={sp:'shirt',shp:'shorts',sop:'socks'};
+  ctrl.innerHTML='';
+  cfg.forEach(([key,title,group])=>{
+    if(['spc','shpc','sopc'].includes(key)){const pkey=Object.keys(pk).find(x=>pk[x]===key);if(k[pkey]==='none')return;}
+    const h=document.createElement('h4');
+    if(group){
+      h.innerHTML=`${title}<span>${esc(patLabel(group,k[key]))}</span>`;ctrl.append(h);
+      const row=document.createElement('div');row.className='kd-pats';
+      PATTERNS[group].forEach(([v,l])=>{
+        const b=document.createElement('button');b.type='button';b.className='kd-pat';b.setAttribute('aria-pressed',k[key]===v);
+        const c=document.createElement('canvas');const pv={...slotState(D.slot),[key]:v};
+        if(v!=='none'&&pv[pk[key]]===pv[bk[key]])pv[pk[key]]=contrast(pv[bk[key]]);
+        thumb(c,pv,group);b.append(c,document.createTextNode(l));
+        b.onclick=()=>{k[key]=v;if(v!=='none'&&k[pk[key]]===k[bk[key]])k[pk[key]]=contrast(k[bk[key]]);changed();};
+        row.append(b);
+      });
+      ctrl.append(row);
+    } else {
+      h.innerHTML=`${title}<span>${esc(k[key])}</span>`;ctrl.append(h);
+      ctrl.append(swatchRow(KIT,k[key],n=>{k[key]=n;changed();},title));
+    }
+  });
+}
+function swatchRow(pal,cur,on,label){
+  const g=document.createElement('div');g.className='sw-row';g.setAttribute('role','radiogroup');g.setAttribute('aria-label',label);
+  pal.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='swb';b.style.background=c.hex;b.style.color=lum(c.hex)>0.6?'#1c2618':'#fff';
+    b.title=c.name;b.setAttribute('role','radio');b.setAttribute('aria-label',c.name);b.setAttribute('aria-checked',c.name===cur);b.onclick=()=>on(c.name);g.append(b);});
+  return g;
+}
+
+/* ===================== players ===================== */
+function syncPlayers(){
+  const want=[];const g=gk();
+  if(g==='flick'||g==='both')want.push('Keeper');
+  if(g==='rod'||g==='both')want.push('Rod keeper');
+  for(let i=0;i<P.teamPlayers+extra;i++)want.push('Outfield');
+  const old=players;players=[];const used=new Set();
+  want.forEach((role,i)=>{
+    let p=old.find((o,j)=>!used.has(j)&&o.role===role&&(used.add(j),true));
+    if(!p){const ref=old.find(o=>o.role==='Outfield')||{skin:'White',hair:'Black',boots:'Black'};
+      const n=role==='Outfield'?String(players.filter(x=>x.role==='Outfield').length+2):'1';
+      p={role,no:n,name:'',skin:ref.skin,hair:ref.hair,boots:ref.boots};}
+    players.push(p);
+  });
+  const fo=players.findIndex(p=>p.role==='Outfield');if(captain<0||captain>=players.length)captain=fo<0?0:fo;
+}
+function renderPlayers(){
+  const box=document.getElementById('players');
+  box.innerHTML=players.map((p,i)=>`<div class="prow" data-i="${i}">
+    <input class="inp no" data-k="no" value="${esc(p.no)}" inputmode="numeric" maxlength="3" aria-label="Number">
+    <div class="nm">${p.role!=='Outfield'?`<span class="role">${p.role}</span>`:''}<input class="inp" data-k="name" value="${esc(p.name)}" placeholder="Surname" aria-label="Surname on shirt"></div>
+    <div class="trio"><select class="inp" data-k="skin" aria-label="Skin">${opts(SKIN,p.skin)}</select><select class="inp" data-k="hair" aria-label="Hair">${opts(HAIR,p.hair)}</select><select class="inp" data-k="boots" aria-label="Boots">${opts(BOOTS,p.boots)}</select></div>
+    <label class="cap" title="Captain"><input type="radio" name="captain" value="${i}" ${i===captain?'checked':''} aria-label="Captain"><span>C</span></label></div>`).join('');
+  document.getElementById('exCount').textContent=extra;
+  document.getElementById('exNote').textContent=`${P.teamPlayers+extra} outfield players · ${money(P.extraPlayer)} each extra`;
+}
+document.getElementById('players').addEventListener('input',e=>{
+  const row=e.target.closest('.prow');if(!row)return;const p=players[+row.dataset.i];
+  if(e.target.name==='captain'){captain=+e.target.value;}else{p[e.target.dataset.k]=e.target.value;}
+  if(e.target.dataset.k==='boots')renderDesigner();save();summary();
+});
+document.querySelectorAll('[data-all]').forEach(s=>{
+  const k=s.dataset.all,list={skin:SKIN,hair:HAIR,boots:BOOTS}[k];
+  s.innerHTML=`<option value="">${k[0].toUpperCase()+k.slice(1)}…</option>`+opts(list);
+  s.onchange=()=>{if(!s.value)return;players.forEach(p=>p[k]=s.value);s.value='';renderPlayers();renderDesigner();save();};
+});
+document.getElementById('exPlus').onclick=()=>{if(extra<P.maxExtra){extra++;changed(true);}};
+document.getElementById('exMinus').onclick=()=>{if(extra>0){extra--;changed(true);}};
+
+/* ===================== single player fields ===================== */
+document.getElementById('appearance').innerHTML=[
+  ['psleeves','Sleeves',['Short','Long']],['pskin','Skin',SKIN],['phair','Hair colour',HAIR],['pboots','Boot colour',BOOTS],['pbootmake','Boot brand',['None','Adidas','Nike','Puma']]
+].map(([n,l,a])=>`<label class="f">${l}<select class="inp" name="${n}">${opts(a)}</select></label>`).join('');
+document.getElementById('extras').innerHTML=[
+  ['phairstyle',`Custom hair <small>Sculpted with modelling putty, +${money(P.customHair)}</small>`,['None','Long Hair','Medium Hair','Faux Hawk','Mohawk','Afro']],
+  ['pfacial','Facial hair',['None','Full Beard','Moustache','Goatee','Handlebar','Horseshoe','Soul Patch']],
+  ['pgloves','Gloves',ACC],['pwristL','Wristband (left)',ACC],['pwristR','Wristband (right)',ACC],['pankle','Ankle tape',ACC]
+].map(([n,l,a])=>`<label class="f">${l}<select class="inp" name="${n}">${opts(a)}</select></label>`).join('');
+const teamSleeves=document.createElement('div');teamSleeves.className='grid';teamSleeves.style.marginTop='16px';
+teamSleeves.innerHTML=`<label class="f">Sleeves<select class="inp" name="tsleeves">${opts(['Short','Long','Mixed – see notes'])}</select></label><label class="f">Boot brand<select class="inp" name="tbootmake">${opts(['None','Adidas','Nike','Puma'])}</select></label>`;
+document.getElementById('sec-squad').append(teamSleeves);
+
+/* ===================== bases ===================== */
+function renderBases(){
+  const b=document.getElementById('baseSw'),d=document.getElementById('discSw');b.innerHTML='';d.innerHTML='';
+  b.append(swatchRow(BASEPAL,base,n=>{base=n;changed();},'Base colour'));d.append(swatchRow(DISCPAL,disc,n=>{disc=n;changed();},'Disc colour'));
+  document.getElementById('baseName').textContent=base;document.getElementById('discName').textContent=disc;
+}
+
+/* ===================== pricing ===================== */
+function quote(){
+  const L=[];let sum=0;const add=(t,v)=>{L.push([t,v]);sum+=v;};
+  const dc=decals().length>0, intl=val('ship')==='intl';
+  if(type()==='team'){
+    add(`Team – ${P.teamPlayers} outfield players`,P.team);
+    if(extra)add(`${extra} extra player${extra>1?'s':''}`,extra*P.extraPlayer);
+    const g=gk();if(g==='flick'||g==='both')add('Flicking keeper',P.gkFlick);if(g==='rod'||g==='both')add('Keeper on a rod',P.gkRod);
+    if(dc)add('Decals ('+decals().join(', ').toLowerCase()+')',P.teamDecals);
+  } else {
+    add('Personalised figure',P.single);
+    if(dc)add('Decals ('+decals().join(', ').toLowerCase()+')',P.singleDecals);
+    if(val('phairstyle')&&val('phairstyle')!=='None')add('Custom hair – '+val('phairstyle'),P.customHair);
+  }
+  const post=intl?null:P.postageUK[type()];
+  if(post==null)L.push([intl?'Postage (outside UK)':'Postage','quoted']);else add('UK postage',post);
+  return {lines:L,total:sum,postQuoted:post==null};
+}
+function title(){
+  if(kitmode()==='existing'){const c=val('club');return c?`${c}${val('season')?' '+val('season'):''} ${val('kitwhich')}`:'';}
+  return val('customteam')?val('customteam')+' (custom kit)':'Custom kit';
+}
+function summary(){
+  const q=quote();
+  document.getElementById('lines').innerHTML=q.lines.map(([t,v])=>`<dt>${esc(t)}</dt><dd>${typeof v==='number'?money(v):esc(v)}</dd>`).join('');
+  const t=money(q.total)+(q.postQuoted?' + postage':'');
+  document.getElementById('total').textContent=t;document.getElementById('mtotal').textContent=t;
+  const tt=title();document.getElementById('slipTitle').textContent=(type()==='team'?'Team':'Single figure')+(tt?' · '+tt:'');
+  document.getElementById('fine').textContent='Final price confirmed by email before any painting starts.';
+  const wrap=document.getElementById('slipFigWrap');wrap.classList.toggle('hide',kitmode()!=='custom');
+  if(kitmode()==='custom'&&imgs.base)drawFigure(document.getElementById('slipFig').getContext('2d'),slotState('outfield'));
+  document.getElementById('decalPrice').textContent=`${money(type()==='team'?P.teamDecals:P.singleDecals)} for any or all`;
+}
+
+/* ===================== layout switching ===================== */
+function applyMode(){
+  const t=type(),k=kitmode();
+  document.querySelectorAll('.teamonly').forEach(e=>e.classList.toggle('hide',t!=='team'));
+  document.querySelectorAll('.singleonly').forEach(e=>e.classList.toggle('hide',t!=='single'));
+  document.getElementById('kitExisting').classList.toggle('hide',k!=='existing');
+  document.getElementById('kitCustom').classList.toggle('hide',k!=='custom');
+  document.querySelectorAll('.gkonly').forEach(e=>e.classList.toggle('hide',!(t==='team'&&gk()!=='none')));
+  const hn=hasNames();document.getElementById('sec-squad').classList.toggle('nonames',!hn);document.querySelectorAll('.namesnote').forEach(e=>e.classList.toggle('hide',(e.dataset.names==='on')!==hn));document.getElementById('nameHead').textContent=hn?'Surname':'';
+  document.getElementById('countryWrap').classList.toggle('hide',val('ship')!=='intl');
+  document.getElementById('pname').closest('label').querySelector('.errmsg').textContent='';
+}
+function changed(rebuildPlayers){
+  if(rebuildPlayers){syncPlayers();renderPlayers();}
+  applyMode();renderBases();if(kitmode()==='custom'&&imgs.base)buildDesigner();summary();save();
+}
+form.addEventListener('change',e=>{
+  const n=e.target.name;
+  if(n==='type'||n==='gk')changed(true);
+  else if(['kitmode','ship','phairstyle','decal','pboots'].includes(n))changed();
+  else{summary();save();}
+});
+form.addEventListener('input',e=>{if(e.target.classList.contains('bad')){e.target.classList.remove('bad');const m=e.target.parentElement.querySelector('.errmsg');if(m)m.textContent='';}summary();save();});
+
+/* seasons list: current back to 1960 */
+(function(){const now=new Date(),y=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;let h='';for(let i=y;i>=1960;i--)h+=`<option value="${i}/${String((i+1)%100).padStart(2,'0')}">`;document.getElementById('seasons').innerHTML=h;})();
+
+/* ===================== validation & submit ===================== */
+function fail(id,msg){const el=document.getElementById(id);el.classList.add('bad');const m=el.parentElement.querySelector('.errmsg');if(m)m.textContent=msg;return el;}
+function validate(){
+  document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));document.querySelectorAll('.errmsg').forEach(e=>e.textContent='');
+  const errs=[];
+  if(kitmode()==='existing'){if(!val('club'))errs.push(fail('club','Which team?'));if(!val('season'))errs.push(fail('season','Which season?'));}
+  else if(!val('customteam'))errs.push(fail('customteam','What is your team called?'));
+  if(type()==='single'&&!val('pname'))errs.push(fail('pname','Name for the box'));
+  if(!val('name'))errs.push(fail('name','Please add your name'));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')))errs.push(fail('email','Check your email address'));
+  else if(val('email').toLowerCase()!==val('email2').toLowerCase())errs.push(fail('email2',"Emails don't match"));
+  if(!val('address'))errs.push(fail('address','Where should it be posted?'));
+  if(val('ship')==='intl'&&!val('country'))errs.push(fail('country','Which country?'));
+  return errs;
+}
+function kitText(slot){
+  const k=kits[slot];
+  const pat=(g,v,c)=>v==='none'?'plain':`${patLabel(g,v)} in ${c}`;
+  return `Shirt ${k.shirt} (${pat('shirt',k.sp,k.spc)}), collar & cuffs ${k.trim}; Shorts ${k.shorts} (${pat('shorts',k.shp,k.shpc)}), waistband ${k.string}; Socks ${k.socks} (${pat('socks',k.sop,k.sopc)})\n  Open in kit creator: ${new URL(CONFIG.kitCreatorUrl,location.href).href}#${encodeKit(slotState(slot))}`;
+}
+function orderText(ref){
+  const q=quote(),t=type(),out=[];
+  out.push(`ORDER ${ref}`,`${t==='team'?'TEAM':'SINGLE FIGURE'} – ${title()}`,'');
+  if(kitmode()==='existing'){
+    out.push(`Kit: ${val('club')} – ${val('season')} – ${val('kitwhich')}`);if(val('kitnotes'))out.push(`Kit notes: ${val('kitnotes')}`);
+    if(t==='team'&&gk()!=='none')out.push(`Keeper kit: ${val('gkkit')||"club's keeper kit for that season"}`);
+  } else {
+    out.push(`Team name: ${val('customteam')}`,`Custom outfield kit:\n  ${kitText('outfield')}`);
+    if(t==='team'&&gk()!=='none')out.push(`Custom keeper kit:\n  ${kitText('gk')}`);
+  }
+  out.push('');
+  if(t==='team'){
+    out.push(`Keeper: ${{none:'None',flick:'Flicking keeper',rod:'Keeper on a rod',both:'Flicking + rod keeper'}[gk()]}`,`Outfield players: ${P.teamPlayers+extra}`,`Sleeves: ${val('tsleeves')} · Boot brand: ${val('tbootmake')}`,'','PLAYERS (No. | '+(hasNames()?'Surname | ':'')+'Skin | Hair | Boots)');
+    players.forEach((p,i)=>out.push(`${p.role!=='Outfield'?'['+p.role+'] ':''}${p.no||'-'} | ${hasNames()?(p.name||'-')+' | ':''}${p.skin} | ${p.hair} | ${p.boots}${i===captain?' | CAPTAIN':''}`));
+  } else {
+    out.push(`Player: ${val('pname')} #${val('pnum')||'-'}`,`Sleeves ${val('psleeves')} · Skin ${val('pskin')} · Hair ${val('phair')} · Boots ${val('pboots')} (${val('pbootmake')})`,
+      `Custom hair: ${val('phairstyle')} · Facial hair: ${val('pfacial')} · Gloves: ${val('pgloves')}`,`Wristbands L/R: ${val('pwristL')}/${val('pwristR')} · Ankle tape: ${val('pankle')} · Captain: ${val('pcaptain')?'Yes':'No'}`);
+  }
+  out.push('',`Decals: ${decals().join(', ')||'None (hand-painted numbers)'}`,`Base: ${base} · Disc: ${disc}`,`Box message: ${val('boxmsg')||'-'}`,'',
+    'PRICE ESTIMATE',...q.lines.map(([a,b])=>`  ${a}: ${typeof b==='number'?money(b):b}`),`  TOTAL: ${money(q.total)}${q.postQuoted?' + postage':''}`,'',
+    'CUSTOMER',`${val('name')} <${val('email')}>`,val('address'),val('postcode'),val('ship')==='intl'?val('country'):'United Kingdom','',`Comments: ${val('comments')||'-'}`);
+  return out.join('\n');
+}
+async function send(){
+  const errs=validate(),fe=document.getElementById('formErr');
+  if(errs.length){fe.textContent=`Please check ${errs.length} highlighted field${errs.length>1?'s':''}.`;errs[0].scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>errs[0].focus({preventScroll:true}),350);return;}
+  fe.textContent='';
+  if(form.elements.botcheck.checked)return;
+  const d=new Date(),ref='SF-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const text=orderText(ref),q=quote();
+  const subject=`New ${type()==='team'?'team':'single figure'} order ${ref} – ${title()} – ${money(q.total)}`;
+  const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='Sending…';
+  let ok=false,demo=false;
+  try{
+    if(CONFIG.phpUrl){
+      const r=await fetch(CONFIG.phpUrl,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({subject,name:val('name'),email:val('email'),message:text,botcheck:form.elements.botcheck.checked?'1':''})});
+      ok=(await r.json()).success===true;
+    } else if(CONFIG.web3formsKey){
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:CONFIG.web3formsKey,subject,from_name:'Shoot First order form',name:val('name'),email:val('email'),replyto:val('email'),message:text})});
+      ok=(await r.json()).success===true;
+    } else if(CONFIG.formspreeUrl){
+      const r=await fetch(CONFIG.formspreeUrl,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({_subject:subject,name:val('name'),email:val('email'),message:text})});
+      ok=r.ok;
+    } else {demo=true;ok=true;}
+  }catch(e){ok=false;}
+  btn.disabled=false;btn.textContent='Send order request';
+  if(!ok){fe.textContent="Sorry, that didn't send. Please check your connection and try again.";return;}
+  try{localStorage.removeItem('sf-order');}catch(e){}
+  showDone(ref,text,demo);
+}
+function showDone(ref,text,demo){
+  document.querySelector('main').classList.add('hide');document.getElementById('mbar').classList.add('hide');
+  const d=document.getElementById('done');d.classList.remove('hide');
+  d.innerHTML=`<div class="card"><h2>${demo?'Preview only, not sent':'Order sent. Thank you!'}</h2>
+    <p class="sub">${demo?'The form isn\'t connected to an inbox yet (add your mailer address or form key in the settings at the top of the file). This is what the email would contain:':`Your reference is <span class="ref">${ref}</span>. I'll email ${esc(val('email'))} with your price, usually within a couple of days. Nothing to pay until you've seen photos of the finished painting.`}</p>
+    <pre id="orderText"></pre>
+    <button type="button" class="btn2" id="copyOrder">Copy order details</button>
+    <a class="btn2" href="${esc(CONFIG.shopUrl)}">Back to the shop</a></div>`;
+  d.querySelector('#orderText').textContent=text;
+  d.querySelector('#copyOrder').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copied';}catch(_){e.target.textContent='Select the text above to copy';}};
+  window.scrollTo(0,0);
+}
+document.getElementById('submit').onclick=send;
+document.querySelectorAll('.addNames').forEach(b=>b.onclick=()=>{const c=form.querySelector('input[name=decal][value=Names]');c.checked=true;changed();const f=type()==='team'?document.querySelector('#players .nm input'):null;if(f)f.focus();});
+document.getElementById('mReview').onclick=()=>document.getElementById('summary').scrollIntoView({behavior:'smooth',block:'start'});
+
+/* ===================== draft saving ===================== */
+function save(){
+  try{
+    const data={f:{},kits,base,disc,extra,players,captain};
+    [...form.elements].forEach(el=>{if(!el.name||el.name==='botcheck'||el.closest('#players'))return;
+      if(el.type==='radio'){if(el.checked)data.f[el.name]=el.value;}else if(el.type==='checkbox'){(data.f[el.name]=data.f[el.name]||[]);if(el.checked)data.f[el.name].push(el.value);}else data.f[el.name]=el.value;});
+    localStorage.setItem('sf-order',JSON.stringify(data));
+  }catch(e){}
+}
+function restore(){
+  try{
+    const d=JSON.parse(localStorage.getItem('sf-order')||'null');if(!d)return;
+    Object.assign(kits.outfield,d.kits.outfield);Object.assign(kits.gk,d.kits.gk);base=d.base||base;disc=d.disc||disc;extra=d.extra||0;players=d.players||[];captain=Number.isInteger(d.captain)?d.captain:-1;
+    [...form.elements].forEach(el=>{if(!el.name||!(el.name in d.f))return;const v=d.f[el.name];
+      if(el.type==='radio')el.checked=el.value===v;else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else el.value=v;});
+  }catch(e){}
+}
+
+/* ===================== start ===================== */
+document.getElementById('pTeam').textContent='from '+money(P.team);
+document.getElementById('pSingle').textContent='from '+money(P.single);
+document.querySelectorAll('[data-p]').forEach(e=>{const k=e.dataset.p;e.textContent='+'+money(k==='gkBoth'?P.gkFlick+P.gkRod:P[k]);});
+document.getElementById('homeLink').href=CONFIG.shopUrl;document.getElementById('backLink').href=CONFIG.shopUrl;
+restore();
+// a link from the kit creator (…#k=…) pre-fills a custom kit
+const fromHash=decodeKit(location.hash,kits.outfield);
+if(fromHash){Object.assign(kits.outfield,fromHash);base=fromHash.base;disc=fromHash.disc;form.elements.kitmode.value='custom';}
+syncPlayers();renderPlayers();if(fromHash)players.forEach(p=>{if(p.role==='Outfield')p.boots=BOOTS.includes(fromHash.boots)?fromHash.boots:p.boots;});
+applyMode();renderBases();summary();
+Promise.all(Object.entries(LAYERS).map(([k,v])=>loadImg(k,typeof v==='string'?v:v.mask))).then(()=>{
+  Object.keys(LAYERS).forEach(k=>{if(typeof LAYERS[k]!=='string')analyse(k);});
+  buildDesigner();summary();
+});
+}
+</script>
+</body>
+</html>
