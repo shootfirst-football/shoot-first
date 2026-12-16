@@ -1050,10 +1050,7 @@ function renderViewer(){
   document.getElementById('gvCount').textContent=ph.length>1?`${gvPhoto+1} / ${ph.length}`:'';
   document.getElementById('gvThumbs').innerHTML=ph.length>1?ph.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}"${k===gvPhoto?' aria-current="true"':''}><img src="${esc(p)}" alt="" loading="lazy"></button>`).join(''):'';
   const full=document.getElementById('gvFull');full.hidden=!ph.length;if(ph.length)full.href=ph[gvPhoto];
-  const atStart=gvItem===0&&gvPhoto===0,atEnd=gvItem===GAL.length-1&&gvPhoto>=Math.max(ph.length,1)-1;
-  const many=ph.length>1||GAL.length>1;
-  ['gvPrev','gvNext'].forEach(id=>document.getElementById(id).hidden=!many);
-  document.getElementById('gvPrev').disabled=atStart;document.getElementById('gvNext').disabled=atEnd;
+  ['gvPrev','gvNext'].forEach(id=>document.getElementById(id).hidden=ph.length<2);
   document.getElementById('gvTeamN').textContent=GAL.length>1?`${gvItem+1} of ${GAL.length}`:'';
   gv.querySelectorAll('.gv-team').forEach(b=>{b.hidden=GAL.length<2;b.disabled=+b.dataset.step<0?gvItem===0:gvItem===GAL.length-1;});
   const hint=document.getElementById('gvHint');clearTimeout(gvHintTimer);hint.classList.remove('fade');
@@ -1063,10 +1060,9 @@ function renderViewer(){
   [ph[gvPhoto+1],ph[gvPhoto-1]].filter(Boolean).forEach(s=>{const i=new Image();i.src=s;});
 }
 function gvStep(d){
-  const n=Math.max(gvPhotos().length,1),p=gvPhoto+d;
-  if(p<0){if(gvItem>0){gvItem--;gvPhoto=Math.max(gvPhotos().length,1)-1;renderViewer();}return;}
-  if(p>=n){if(gvItem<GAL.length-1){gvItem++;gvPhoto=0;renderViewer();}return;}
-  gvPhoto=p;renderViewer();
+  // arrows, swipes and arrow keys move through this item's photos only, looping round
+  const n=gvPhotos().length;if(n<2)return;
+  gvPhoto=(gvPhoto+d+n)%n;renderViewer();
 }
 function gvSetOrigin(x,y){
   if(!gvBase)return;
