@@ -337,7 +337,7 @@
    ===================================================================== */
 const CONFIG = {
   // Where orders are sent. Fill in ONE of these:
-  phpUrl: 'https://supervelocita.uno/subbuteo/order-mail.php',          // your own mailer, e.g. 'https://your-webspace.co.uk/order-mail.php'
+  phpUrl: '',          // your own mailer, e.g. 'https://your-webspace.co.uk/order-mail.php'
   web3formsKey: '',    // or a Web3Forms access key (web3forms.com)
   formspreeUrl: '',
   shopUrl: '/',                         // "Back to shop" link
@@ -507,7 +507,7 @@ function syncPlayers(){
   if(g==='flick'||g==='both')want.push('Keeper');
   if(g==='rod'||g==='both')want.push('Rod keeper');
   for(let i=0;i<P.teamPlayers+extra;i++)want.push('Outfield');
-  const old=players;players=[];const used=new Set();
+  const old=players,capP=old[captain];players=[];const used=new Set();
   want.forEach((role,i)=>{
     let p=old.find((o,j)=>!used.has(j)&&o.role===role&&(used.add(j),true));
     if(!p){const ref=old.find(o=>o.role==='Outfield')||{skin:'White',hair:'Black',boots:'Black'};
@@ -515,7 +515,7 @@ function syncPlayers(){
       p={role,no:n,name:'',skin:ref.skin,hair:ref.hair,boots:ref.boots};}
     players.push(p);
   });
-  const fo=players.findIndex(p=>p.role==='Outfield');if(captain<0||captain>=players.length)captain=fo<0?0:fo;
+  const fo=players.findIndex(p=>p.role==='Outfield');captain=capP?players.indexOf(capP):-1;if(captain<0)captain=fo<0?0:fo;
 }
 function renderPlayers(){
   const box=document.getElementById('players');
@@ -664,6 +664,54 @@ function orderText(ref){
     'CUSTOMER',`${val('name')} <${val('email')}>`,val('address'),val('postcode'),val('ship')==='intl'?val('country'):'United Kingdom','',`Comments: ${val('comments')||'-'}`);
   return out.join('\n');
 }
+function orderData(ref){
+  const q=quote(),t=type(),S=[];
+  const hx=(key,name)=>{const c=(PALS[key]||KIT).find(c=>c.name===name);return c?c.hex:null;};
+  const row=(l,v,o)=>Object.assign({l:String(l),v:String(v==null||v===''?'-':v)},o||{});
+  const kitRows=slot=>{
+    const k=kits[slot],pat=(g,v,c)=>v==='none'?'Plain':`${patLabel(g,v)} in ${c}`;
+    return [
+      row('Shirt',`${k.shirt} – ${pat('shirt',k.sp,k.spc)}`,{sw:[hx('shirt',k.shirt)].concat(k.sp!=='none'?[hx('spc',k.spc)]:[])}),
+      row('Collar & cuffs',k.trim,{sw:[hx('trim',k.trim)]}),
+      row('Shorts',`${k.shorts} – ${pat('shorts',k.shp,k.shpc)}`,{sw:[hx('shorts',k.shorts)].concat(k.shp!=='none'?[hx('shpc',k.shpc)]:[])}),
+      row('Waistband',k.string,{sw:[hx('string',k.string)]}),
+      row('Socks',`${k.socks} – ${pat('socks',k.sop,k.sopc)}`,{sw:[hx('socks',k.socks)].concat(k.sop!=='none'?[hx('sopc',k.sopc)]:[])}),
+      row('Kit creator','Open this exact kit',{link:new URL(CONFIG.kitCreatorUrl,location.href).href+'#'+encodeKit(slotState(slot))})
+    ];
+  };
+  if(kitmode()==='existing'){
+    const r=[row('Team',val('club')),row('Season',val('season')),row('Kit',val('kitwhich'))];
+    if(val('kitnotes'))r.push(row('Notes',val('kitnotes')));
+    if(t==='team'&&gk()!=='none')r.push(row('Keeper kit',val('gkkit')||"Club's keeper kit for that season"));
+    S.push({title:'Kit',rows:r});
+  } else {
+    S.push({title:'Kit – custom design',rows:[row('Team name',val('customteam'))].concat(kitRows('outfield'))});
+    if(t==='team'&&gk()!=='none')S.push({title:'Keeper kit – custom design',rows:kitRows('gk')});
+  }
+  if(t==='team'){
+    S.push({title:'Squad',rows:[
+      row('Goalkeeper',{none:'None',flick:'Flicking keeper',rod:'Keeper on a rod',both:'Flicking keeper + keeper on a rod'}[gk()]),
+      row('Outfield players',P.teamPlayers+extra),row('Sleeves',val('tsleeves')),row('Boot brand',val('tbootmake'))]});
+    const names=hasNames(),cols=['Role','No.'].concat(names?['Surname']:[]).concat(['Skin','Hair','Boots']);
+    S.push({title:`Players (${players.length} figures)`,table:{cols,rows:players.map((p,i)=>{
+      const role=[p.role==='Outfield'?'':p.role,i===captain?'Captain':''].filter(Boolean).join(' · ');
+      return [role,p.no||'-'].concat(names?[p.name||'-']:[]).concat([p.skin,p.hair,p.boots]);})}});
+  } else {
+    S.push({title:'Player',rows:[
+      row('Name on box',val('pname')),row('Shirt number',val('pnum')),row('Sleeves',val('psleeves')),row('Skin',val('pskin')),
+      row('Hair colour',val('phair')),row('Boots',`${val('pboots')} (${val('pbootmake')==='None'?'no brand':val('pbootmake')})`),
+      row('Custom hair',val('phairstyle')),row('Facial hair',val('pfacial')),row('Gloves',val('pgloves')),
+      row('Wristbands',`Left: ${val('pwristL')} · Right: ${val('pwristR')}`),row('Ankle tape',val('pankle')),row('Captain',val('pcaptain')?'Yes':'No')]});
+  }
+  S.push({title:'Finishing touches',rows:[
+    row('Decals',decals().join(', ')||'None (hand-painted numbers)'),
+    row('Base',base,{sw:[hx('base',base)]}),row('Disc',disc,{sw:[hx('disc',disc)]}),row('Box message',val('boxmsg'))]});
+  S.push({title:'Price estimate',price:{lines:q.lines.map(([a,b])=>[a,typeof b==='number'?money(b):b]),total:money(q.total)+(q.postQuoted?' + postage':'')}});
+  S.push({title:'Deliver to',address:[val('name')].concat(val('address').split(/\r?\n/).map(s=>s.trim()).filter(Boolean),[val('postcode'),val('ship')==='intl'?val('country'):'United Kingdom']).filter(Boolean)});
+  S.push({title:'Customer',rows:[row('Name',val('name')),row('Email',val('email'),{email:true})]});
+  if(val('comments'))S.push({title:'Comments from the customer',note:val('comments')});
+  return {ref,kind:t==='team'?'Team':'Single figure',title:title(),total:money(q.total)+(q.postQuoted?' + postage':''),sections:S};
+}
 async function send(){
   const errs=validate(),fe=document.getElementById('formErr');
   if(errs.length){fe.textContent=`Please check ${errs.length} highlighted field${errs.length>1?'s':''}.`;errs[0].scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>errs[0].focus({preventScroll:true}),350);return;}
@@ -677,7 +725,7 @@ async function send(){
   try{
     if(CONFIG.phpUrl){
       const r=await fetch(CONFIG.phpUrl,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({subject,name:val('name'),email:val('email'),message:text,botcheck:form.elements.botcheck.checked?'1':''})});
+        body:JSON.stringify({subject,name:val('name'),email:val('email'),message:text,order:orderData(ref),botcheck:form.elements.botcheck.checked?'1':''})});
       ok=(await r.json()).success===true;
     } else if(CONFIG.web3formsKey){
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
