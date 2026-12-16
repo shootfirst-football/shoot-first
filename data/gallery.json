@@ -1,22 +1,19 @@
 [
   {
-    "title": "Amber & Black",
-    "description": "Example entry · custom order, 1980s away kit",
-    "photo": ""
+    "title": "ESPN Classic XI",
+    "description": "Created 200 sets for ESPN to coincide with their World Cup coverage.",
+    "photo": "images/ESPN_WC_BOX_LID.jpg"
   },
   {
     "title": "Blue & White Stripes",
-    "description": "Example entry · custom order, 1970s home kit",
-    "photo": ""
+    "description": "Example entry · custom order, 1970s home kit"
   },
   {
     "title": "Red, White Sleeves",
-    "description": "Example entry · restoration of original figures",
-    "photo": ""
+    "description": "Example entry · restoration of original figures"
   },
   {
     "title": "Tangerine",
-    "description": "Example entry · custom order, 1990s home kit",
-    "photo": ""
+    "description": "Example entry · custom order, 1990s home kit"
   }
 ]
