@@ -75,8 +75,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn-lime{background:var(--lime);color:#fff}
 .stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-width:0;padding-top:20px}
 .stage::before{content:"";position:absolute;bottom:-6px;left:10%;right:10%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
-.stage svg{width:30%;max-width:130px;height:auto;position:relative}
-.stage svg:nth-child(2){width:36%;max-width:160px;transform:translateY(-12px)}
+.stage img{width:30%;max-width:150px;height:auto;position:relative;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.stage img:nth-child(2){width:36%;max-width:180px;transform:translateY(-12px)}
 
 /* ticker */
 .ticker{background:var(--bar);color:#fff;overflow:hidden;white-space:nowrap}
@@ -188,14 +188,14 @@ dialog.lb::backdrop{background:rgba(14,18,8,.45);-webkit-backdrop-filter:blur(10
 /* coming soon */
 .soon{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
 .soon-tray{border-radius:12px;padding:28px 10px 14px;display:flex;justify-content:center;align-items:flex-end;background:linear-gradient(160deg,var(--lime),var(--lime-deep));box-shadow:inset 0 0 0 5px rgba(255,255,255,.25)}
-.soon-tray svg{width:19%;height:auto;margin-inline:-1%;filter:grayscale(.15)}
-.soon-tray svg:nth-child(2n){transform:translateY(-8px)}
+.soon-tray img{width:19%;height:auto;margin-inline:.5%}
+.soon-tray img:nth-child(2n){transform:translateY(-8px)}
 .soon-copy{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .soon-copy h3{font-size:clamp(28px,3.6vw,38px)}
 .soon-copy p{color:var(--muted);max-width:46ch}
 .soon-copy .ctas{margin-top:4px}
 @media (max-width:760px){.soon{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.soon-tray svg{animation:bob 4s ease-in-out infinite}.soon-tray svg:nth-child(2){animation-delay:-.8s}.soon-tray svg:nth-child(3){animation-delay:-1.6s}.soon-tray svg:nth-child(4){animation-delay:-2.4s}.soon-tray svg:nth-child(5){animation-delay:-3.2s}}
+@media (prefers-reduced-motion:no-preference){.soon-tray img{animation:bob 4s ease-in-out infinite}.soon-tray img:nth-child(2){animation-delay:-.8s}.soon-tray img:nth-child(3){animation-delay:-1.6s}.soon-tray img:nth-child(4){animation-delay:-2.4s}.soon-tray img:nth-child(5){animation-delay:-3.2s}}
 
 /* gallery */
 .gallery{background:var(--lime-wash);border-block:1px solid var(--line)}
@@ -409,9 +409,9 @@ footer img{width:170px;height:auto}
   @keyframes draw{from{stroke-dashoffset:1200}}
   .ticker .track{animation:tick 38s linear infinite}
   @keyframes tick{to{transform:translateX(-50%)}}
-  .stage svg{animation:bob 4s ease-in-out infinite}
-  .stage svg:nth-child(2){animation-delay:-1.3s}
-  .stage svg:nth-child(3){animation-delay:-2.6s}
+  .stage img{animation:bob 4s ease-in-out infinite}
+  .stage img:nth-child(2){animation-delay:-1.3s}
+  .stage img:nth-child(3){animation-delay:-2.6s}
   @keyframes bob{50%{translate:0 -6px}}
   @keyframes spin{to{--ang:360deg}}
   @supports (animation-timeline:view()){
@@ -791,12 +791,11 @@ const money=p=>{const v=String(p??'').replace(/[£,\s]/g,'');return (v===''||isN
 const photosOf=i=>[i.photo,...(Array.isArray(i.more_photos)?i.more_photos:(i.more_photos?[i.more_photos]:[]))].filter(Boolean).map(img);
 const detailsFor=i=>i.category==='Teams'?'X11 OUTFIELD FIGURES':i.category==='Single Figures'?'X1 OUTFIELD FIGURE':(i.details||'');
 
-document.getElementById('heroLineup').innerHTML=
-  F({shirt:'#f4f4f4',shorts:'#1c2b5a',socks:'#f4f4f4',stripe:'#1c2b5a'})+
-  F({shirt:'#c8372b',shorts:'#ffffff',socks:'#c8372b',hair:'#8a5a2b'})+
-  F({shirt:'#e9c31f',shorts:'#1a1a1a',socks:'#1a1a1a',keeper:true,hair:'#1a1a1a'});
+// painted figures (files in assets/figures/)
+const FIG=n=>`<img src="assets/figures/${n}.svg" alt="" width="209" height="277" decoding="async">`;
+document.getElementById('heroLineup').innerHTML=['01-liverpool','02-netherlands','03-newcastle'].map(FIG).join('');
 
-document.getElementById('soonTray').innerHTML=[KITS[0],KITS[1],KITS[2],KITS[3],KITS[6]].map(F).join('');
+document.getElementById('soonTray').innerHTML=['04-mancity','01-liverpool','02-netherlands','03-newcastle','05-manutd'].map(FIG).join('');
 const sets=['One-off Teams','World Cup Heroes','European Legends','Fan Favourites','Posters','Custom Orders','Corporate Gifts','Restorations'];
 document.getElementById('ticker').innerHTML=[...sets,...sets].map(s=>`<span>${s}</span>`).join('');
 
@@ -933,7 +932,8 @@ grid.addEventListener('click',e=>{
   const b=e.target.closest('.enq');if(b)enquire(b.dataset.name,b.textContent.startsWith('Commission'));
 });
 document.getElementById('lbInfo').addEventListener('click',e=>{
-  const b=e.target.closest('.enq');if(!b)return;
+  if(lbMode!=='shop')return;   // gallery buttons are handled separately
+  const b=e.target.closest('.enq[data-name]');if(!b)return;
   closeListing();enquire(b.dataset.name,b.textContent.startsWith('Commission'));
 });
 
