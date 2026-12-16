@@ -77,5 +77,30 @@
   {
     "title": "Tottenham Hostpur 16-17",
     "photo": "images/spurs-16-17-completed2.jpg"
+  },
+  {
+    "title": "Barcelona",
+    "description": "Champions League winning Barcelona team",
+    "photo": "images/barca-ecl.jpg"
+  },
+  {
+    "title": "Nottingham Forest",
+    "description": "Classic XI painted in different Forest kits",
+    "photo": "images/forest.jpg"
+  },
+  {
+    "title": "Flamengo ",
+    "description": "Hand painted Flemengo team, including the legendary Zico",
+    "photo": "images/flamengo-complete.jpg"
+  },
+  {
+    "title": "Man Utd 98-99",
+    "description": "A selection of players from Manchester United's Champions League winning team of 1999.",
+    "photo": "images/manutd-ecl.jpg"
+  },
+  {
+    "title": "90s Premier League Figures",
+    "description": "A selection of players from the 90s - Can you name them?",
+    "photo": "images/newplayers.jpg"
   }
 ]
