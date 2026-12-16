@@ -791,8 +791,8 @@ const money=p=>{const v=String(p??'').replace(/[£,\s]/g,'');return (v===''||isN
 const photosOf=i=>[i.photo,...(Array.isArray(i.more_photos)?i.more_photos:(i.more_photos?[i.more_photos]:[]))].filter(Boolean).map(img);
 const detailsFor=i=>i.category==='Teams'?'X11 OUTFIELD FIGURES':i.category==='Single Figures'?'X1 OUTFIELD FIGURE':(i.details||'');
 
-// painted figures (files in assets/figures/)
-const FIG=n=>`<img src="assets/figures/${n}.svg" alt="" width="209" height="277" decoding="async">`;
+// painted figures (files in assets/)
+const FIG=n=>`<img src="assets/${n}.svg" alt="" width="209" height="277" decoding="async">`;
 document.getElementById('heroLineup').innerHTML=['01-liverpool','02-netherlands','03-newcastle'].map(FIG).join('');
 
 document.getElementById('soonTray').innerHTML=['04-mancity','01-liverpool','02-netherlands','03-newcastle','05-manutd'].map(FIG).join('');
