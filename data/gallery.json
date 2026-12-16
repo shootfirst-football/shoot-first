@@ -4,15 +4,6 @@
     "photo": "images/LiverpoolLegends.jpg"
   },
   {
-    "title": "ESPN Classic XI",
-    "description": "Created 200 sets (over 2000 hand painted figures!) for ESPN to coincide with their World Cup coverage.",
-    "photo": "images/ESPN_WC_BOX_TRAYF-1.jpg",
-    "more_photos": [
-      "images/close-up4.jpg",
-      "images/ESPN_WC_BOX_LID.jpg"
-    ]
-  },
-  {
     "title": "Figures for Admiral Fallow",
     "description": "Painted figures for the Scottish band Admiral Fallow that they used to promote their tour in 2015",
     "photo": "images/AdmiralFallow-FigureProofs.jpg",
@@ -20,14 +11,6 @@
       "images/11026294_10152583084276736_101770921020164489_n.jpg",
       "images/adfal.jpg",
       "images/admiral-fallow-complete.jpg"
-    ]
-  },
-  {
-    "title": "Figure for Carla Humphrey",
-    "description": "Figure painted for Carla Humphrey who played for Bristol City at the time.",
-    "photo": "images/CarlaHumphrey2.jpg",
-    "more_photos": [
-      "images/43779323_1917314641898004_995342922459948234_n.jpg"
     ]
   },
   {
@@ -52,15 +35,6 @@
     ]
   },
   {
-    "title": "Women's FA Cup Subbuteo Sets",
-    "description": "Worked on a project for Subbuteo, hand painting a number of limited edition Women's FA Cup Subbuteo sets to be given away in a competition.",
-    "photo": "images/womens-subbuteo-02.jpg",
-    "more_photos": [
-      "images/womens-subbuteo-03.jpg",
-      "images/womens-subbuteo.jpg"
-    ]
-  },
-  {
     "title": "Arsenal Legends",
     "description": "An assortment of legendary Arsenal players with a bonus Arsene Wenger complete with extra long coat.",
     "photo": "images/Arsenallegends-Complete.jpg"
@@ -71,12 +45,29 @@
     "photo": "images/GeorgeBest-Complete.jpg"
   },
   {
+    "title": "Figure for Carla Humphrey",
+    "description": "Figure painted for Carla Humphrey who played for Bristol City at the time.",
+    "photo": "images/CarlaHumphrey2.jpg",
+    "more_photos": [
+      "images/43779323_1917314641898004_995342922459948234_n.jpg"
+    ]
+  },
+  {
     "title": "Stevenage Town F.C.",
     "photo": "images/Stevenage-Complete.jpg"
   },
   {
     "title": "Tottenham Hostpur 16-17",
     "photo": "images/spurs-16-17-completed2.jpg"
+  },
+  {
+    "title": "Women's FA Cup Subbuteo Sets",
+    "description": "Worked on a project for Subbuteo, hand painting a number of limited edition Women's FA Cup Subbuteo sets to be given away in a competition.",
+    "photo": "images/womens-subbuteo-02.jpg",
+    "more_photos": [
+      "images/womens-subbuteo-03.jpg",
+      "images/womens-subbuteo.jpg"
+    ]
   },
   {
     "title": "Barcelona",
@@ -102,5 +93,14 @@
     "title": "90s Premier League Figures",
     "description": "A selection of players from the 90s - Can you name them?",
     "photo": "images/newplayers.jpg"
+  },
+  {
+    "title": "ESPN Classic XI",
+    "description": "Created 200 sets (over 2000 hand painted figures!) for ESPN to coincide with their World Cup coverage.",
+    "photo": "images/ESPN_WC_BOX_TRAYF-1.jpg",
+    "more_photos": [
+      "images/close-up4.jpg",
+      "images/ESPN_WC_BOX_LID.jpg"
+    ]
   }
 ]
