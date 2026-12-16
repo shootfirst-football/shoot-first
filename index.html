@@ -917,7 +917,7 @@ const CONFIG = {
   phpUrl: 'https://supervelocita.uno/subbuteo/order-mail.php',  // your own mailer, e.g. 'https://your-webspace.co.uk/order-mail.php'
   web3formsKey: '',    // or a Web3Forms access key (web3forms.com)
   formspreeUrl: '',
-  kitCreatorUrl: '/kit-creator/',       // where your kit creator page lives (used for the kit links in order emails)
+  kitCreatorUrl: '/kit-creator/',       // link included in emails so you can open the exact kit
   currency: '£',
   prices: {
     team: 50,            // 10 outfield players
@@ -1215,7 +1215,7 @@ function validate(){
 function kitText(slot){
   const k=kits[slot];
   const pat=(g,v,c)=>v==='none'?'plain':`${patLabel(g,v)} in ${c}`;
-  return `Shirt ${k.shirt} (${pat('shirt',k.sp,k.spc)}), collar & cuffs ${k.trim}; Shorts ${k.shorts} (${pat('shorts',k.shp,k.shpc)}), waistband ${k.string}; Socks ${k.socks} (${pat('socks',k.sop,k.sopc)})\n  Open in kit creator: ${new URL(CONFIG.kitCreatorUrl,location.href).href}#${encodeKit(slotState(slot))}`;
+  return `Shirt ${k.shirt} (${pat('shirt',k.sp,k.spc)}), collar & cuffs ${k.trim}; Shorts ${k.shorts} (${pat('shorts',k.shp,k.shpc)}), waistband ${k.string}; Socks ${k.socks} (${pat('socks',k.sop,k.sopc)})`;
 }
 function orderText(ref){
   const q=quote(),t=type(),out=[];
@@ -1240,6 +1240,14 @@ function orderText(ref){
     'CUSTOMER',`${val('name')} <${val('email')}>`,val('address'),val('postcode'),val('ship')==='intl'?val('country'):'United Kingdom','',`Comments: ${val('comments')||'-'}`);
   return out.join('\n');
 }
+function kitPng(slot){
+  const sc=3,W=104*sc+60,H=151*sc+40,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#eef6d9';g.fillRect(0,0,W,H);
+  g.strokeStyle='#cbe388';g.lineWidth=3;g.beginPath();g.arc(W/2,H/2,W*0.36,0,Math.PI*2);g.stroke();g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,H);g.stroke();
+  const f=document.createElement('canvas');f.width=104;f.height=151;drawFigure(f.getContext('2d'),slotState(slot));
+  g.imageSmoothingEnabled=false;g.drawImage(f,30,20,104*sc,151*sc);
+  return c.toDataURL('image/png').split(',')[1];
+}
 function orderData(ref){
   const q=quote(),t=type(),S=[];
   const hx=(key,name)=>{const c=(PALS[key]||KIT).find(c=>c.name===name);return c?c.hex:null;};
@@ -1251,8 +1259,7 @@ function orderData(ref){
       row('Collar & cuffs',k.trim,{sw:[hx('trim',k.trim)]}),
       row('Shorts',`${k.shorts} – ${pat('shorts',k.shp,k.shpc)}`,{sw:[hx('shorts',k.shorts)].concat(k.shp!=='none'?[hx('shpc',k.shpc)]:[])}),
       row('Waistband',k.string,{sw:[hx('string',k.string)]}),
-      row('Socks',`${k.socks} – ${pat('socks',k.sop,k.sopc)}`,{sw:[hx('socks',k.socks)].concat(k.sop!=='none'?[hx('sopc',k.sopc)]:[])}),
-      row('Kit creator','Open this exact kit',{link:new URL(CONFIG.kitCreatorUrl,location.href).href+'#'+encodeKit(slotState(slot))})
+      row('Socks',`${k.socks} – ${pat('socks',k.sop,k.sopc)}`,{sw:[hx('socks',k.socks)].concat(k.sop!=='none'?[hx('sopc',k.sopc)]:[])})
     ];
   };
   if(kitmode()==='existing'){
@@ -1261,8 +1268,8 @@ function orderData(ref){
     if(t==='team'&&gk()!=='none')r.push(row('Keeper kit',val('gkkit')||"Club's keeper kit for that season"));
     S.push({title:'Kit',rows:r});
   } else {
-    S.push({title:'Kit – custom design',rows:[row('Team name',val('customteam'))].concat(kitRows('outfield'))});
-    if(t==='team'&&gk()!=='none')S.push({title:'Keeper kit – custom design',rows:kitRows('gk')});
+    S.push({title:'Kit – custom design',img:'outfield',rows:[row('Team name',val('customteam'))].concat(kitRows('outfield'))});
+    if(t==='team'&&gk()!=='none')S.push({title:'Keeper kit – custom design',img:'gk',rows:kitRows('gk')});
   }
   if(t==='team'){
     S.push({title:'Squad',rows:[
@@ -1286,7 +1293,9 @@ function orderData(ref){
   S.push({title:'Deliver to',address:[val('name')].concat(val('address').split(/\r?\n/).map(s=>s.trim()).filter(Boolean),[val('postcode'),val('ship')==='intl'?val('country'):'United Kingdom']).filter(Boolean)});
   S.push({title:'Customer',rows:[row('Name',val('name')),row('Email',val('email'),{email:true})]});
   if(val('comments'))S.push({title:'Comments from the customer',note:val('comments')});
-  return {ref,kind:t==='team'?'Team':'Single figure',title:title(),total:money(q.total)+(q.postQuoted?' + postage':''),sections:S};
+  const images={};
+  if(kitmode()==='custom'&&imgs.base){images.outfield=kitPng('outfield');if(t==='team'&&gk()!=='none')images.gk=kitPng('gk');}
+  return {ref,kind:t==='team'?'Team':'Single figure',title:title(),total:money(q.total)+(q.postQuoted?' + postage':''),sections:S,images};
 }
 async function send(){
   const errs=validate(),fe=document.getElementById('formErr');
@@ -1324,8 +1333,7 @@ function showDone(ref,text,demo){
   d.innerHTML=`<div class="of-card"><h2>${demo?'Preview only, not sent':'Order sent. Thank you!'}</h2>
     <p class="sub">${demo?'The form isn\'t connected to an inbox yet (add your mailer address or form key in the settings at the top of the file). This is what the email would contain:':`Your reference is <span class="ref">${ref}</span>. I'll email ${esc(val('email'))} with your price, usually within a couple of days. Nothing to pay until you've seen photos of the finished painting.`}</p>
     <pre id="orderText"></pre>
-    <div class="actions"><button type="button" class="enq" id="copyOrder" style="margin-top:0">Copy order details</button>
-    <a class="btn btn-lime" href="#shop">Back to the shop</a></div></div>`;
+    <div class="actions"><button type="button" class="enq" id="copyOrder" style="margin-top:0">Copy order details</button></div></div>`;
   d.querySelector('#orderText').textContent=text;
   d.querySelector('#copyOrder').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copied';}catch(_){e.target.textContent='Select the text above to copy';}};
   document.getElementById('commission').scrollIntoView({behavior:'smooth'});
