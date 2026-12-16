@@ -19,5 +19,14 @@
   {
     "title": "Liverpool Legends",
     "photo": "images/LiverpoolLegends.jpg"
+  },
+  {
+    "title": "ESPN Classic XI",
+    "description": "Created 200 sets (over 2000 hand painted figures!) for ESPN to coincide with their World Cup coverage.",
+    "photo": "images/ESPN_WC_BOX_TRAYF-1.jpg",
+    "more_photos": [
+      "images/close-up4.jpg",
+      "images/ESPN_WC_BOX_LID.jpg"
+    ]
   }
 ]
