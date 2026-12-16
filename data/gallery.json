@@ -1,10 +1,5 @@
 [
   {
-    "title": "ESPN Classic XI",
-    "description": "Created 200 sets for ESPN to coincide with their World Cup coverage.",
-    "photo": "images/ESPN_WC_BOX_LID.jpg"
-  },
-  {
     "title": "Liverpool Legends",
     "photo": "images/LiverpoolLegends.jpg"
   },
@@ -64,5 +59,23 @@
       "images/womens-subbuteo-03.jpg",
       "images/womens-subbuteo.jpg"
     ]
+  },
+  {
+    "title": "Arsenal Legends",
+    "description": "An assortment of legendary Arsenal players with a bonus Arsene Wenger complete with extra long coat.",
+    "photo": "images/Arsenallegends-Complete.jpg"
+  },
+  {
+    "title": "George Best",
+    "description": "A collection of George Best figures wearing the kits of all the teams he represented in his career.",
+    "photo": "images/GeorgeBest-Complete.jpg"
+  },
+  {
+    "title": "Stevenage Town F.C.",
+    "photo": "images/Stevenage-Complete.jpg"
+  },
+  {
+    "title": "Tottenham Hostpur 16-17",
+    "photo": "images/spurs-16-17-completed2.jpg"
   }
 ]
