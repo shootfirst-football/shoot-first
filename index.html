@@ -1008,7 +1008,13 @@ document.getElementById('lbInfo').addEventListener('click',e=>{
   closeListing();enquire(b.dataset.name,b.textContent.startsWith('Commission'));
 });
 
-const GAL_STEP=12;
+// Show full rows only: 3 rows to start and per "Show more" (4 rows on phones, where thumbnails are 2 across)
+const GAL_ROWS=3,GAL_ROWS_PHONE=4;
+function galCols(){
+  const cols=getComputedStyle(document.getElementById('shelf')).gridTemplateColumns.split(' ').filter(Boolean).length;
+  return Math.max(cols,1);
+}
+function galStep(){const c=galCols();return c*(c<=2?GAL_ROWS_PHONE:GAL_ROWS);}
 let GAL=[],galShown=0;
 function galTile(g,ix){
   const first=photosOf(g)[0];
@@ -1023,12 +1029,21 @@ function renderGallery(items){
   galShown=0;document.getElementById('shelf').innerHTML='';moreGallery();
 }
 function moreGallery(){
-  const next=GAL.slice(galShown,galShown+GAL_STEP);
+  const c=galCols(),target=Math.ceil((galShown+galStep())/c)*c;   // always end on a full row
+  const next=GAL.slice(galShown,target);
   document.getElementById('shelf').insertAdjacentHTML('beforeend',next.map((g,i)=>galTile(g,galShown+i)).join(''));
   galShown+=next.length;
   document.getElementById('galMoreWrap').hidden=galShown>=GAL.length;
 }
 document.getElementById('galMore').addEventListener('click',moreGallery);
+// if the screen is resized and the column count changes, top the last row up so it stays full
+let galResizeT=0;
+addEventListener('resize',()=>{clearTimeout(galResizeT);galResizeT=setTimeout(()=>{
+  const c=galCols();if(galShown&&galShown<GAL.length&&galShown%c){
+    const target=Math.ceil(galShown/c)*c,next=GAL.slice(galShown,target);
+    document.getElementById('shelf').insertAdjacentHTML('beforeend',next.map((g,i)=>galTile(g,galShown+i)).join(''));
+    galShown+=next.length;document.getElementById('galMoreWrap').hidden=galShown>=GAL.length;
+  }},200);});
 /* ---------- gallery photo viewer ---------- */
 const gv=document.getElementById('gv'),gvStage=document.getElementById('gvStage'),gvFrame=document.getElementById('gvFrame');
 const GV_ZOOM=2.5,gvTouchUI=matchMedia('(hover:none)').matches;
