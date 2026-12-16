@@ -53,22 +53,28 @@ content:
         type: string
 
   - name: gallery
-    label: Gallery
+    label: Gallery (newest at the bottom of this list shows first on the website)
     type: file
     path: data/gallery.json
     format: json
     list: true
     fields:
       - name: title
-        label: Title
+        label: Title, shown on the thumbnail (e.g. Liverpool 98/99)
         type: string
         required: true
       - name: description
-        label: Description
-        type: string
+        label: Description, shown when the photo is opened (optional)
+        type: text
       - name: photo
-        label: Photo
+        label: Thumbnail photo, shown in the gallery grid (any shape, it's cropped to a square automatically. Around 2000px wide keeps the page fast)
         type: image
+      - name: more_photos
+        label: More photos, shown when the item is opened (up to 12)
+        type: image
+        options:
+          multiple:
+            max: 12
 
   - name: settings
     label: Site settings
