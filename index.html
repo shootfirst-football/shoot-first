@@ -212,6 +212,9 @@ dialog.lb::backdrop{background:rgba(14,18,8,.45);-webkit-backdrop-filter:blur(10
 .gal-more{display:flex;justify-content:center;margin-top:28px}
 .gal-more[hidden]{display:none}
 .lb-info .gal-n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.gal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.gal-nav .enq:disabled{opacity:.35;cursor:default;background:none;color:var(--muted);border-color:var(--line)}
+.gal-count{position:absolute;top:10px;right:10px;z-index:1;font-family:var(--f-mono);font-size:12px;background:rgba(20,24,16,.72);color:#fff;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
 .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
 
 /* corporate */
@@ -887,7 +890,6 @@ let lbRaf=0;
 lbTrack.addEventListener('scroll',()=>{cancelAnimationFrame(lbRaf);lbRaf=requestAnimationFrame(()=>{
   const k=curSlide();
   if(lbCount>1)document.getElementById('lbCounter').textContent=`${k+1} / ${lbCount}`;
-  if(lbMode==='gallery')galleryInfo(k);
   document.querySelectorAll('#lbThumbs button').forEach((b,j)=>b.toggleAttribute('aria-current',j===k));
 });});
 lb.addEventListener('click',e=>{if(e.target===lb)closeListing();});
@@ -938,9 +940,11 @@ document.getElementById('lbInfo').addEventListener('click',e=>{
 const GAL_STEP=12;
 let GAL=[],galShown=0;
 function galTile(g,ix){
-  const inner=g.photo?`<img src="${esc(img(g.photo))}" alt="" loading="lazy" decoding="async">`
+  const first=photosOf(g)[0];
+  const inner=first?`<img src="${esc(first)}" alt="" loading="lazy" decoding="async">`
     :`<span class="drawn" aria-hidden="true">${[0,1,2].map(()=>F(kitFor(g.title))).join('')}</span>`;
-  return `<button class="gal-tile reveal" type="button" data-g="${ix}" aria-label="View ${esc(g.title)}">${inner}<span class="cap">${esc(g.title)}</span></button>`;
+  const n=photosOf(g).length;
+  return `<button class="gal-tile reveal" type="button" data-g="${ix}" aria-label="View ${esc(g.title)}${n>1?`, ${n} photos`:''}">${inner}${n>1?`<span class="gal-count">+${n-1}</span>`:''}<span class="cap">${esc(g.title)}</span></button>`;
 }
 function renderGallery(items){
   // newest first: the last item added in Pages CMS shows first
@@ -954,24 +958,32 @@ function moreGallery(){
   document.getElementById('galMoreWrap').hidden=galShown>=GAL.length;
 }
 document.getElementById('galMore').addEventListener('click',moreGallery);
-function galleryInfo(k){
-  const g=GAL[k];if(!g)return;
+let galCur=0;
+function galleryInfo(){
+  const g=GAL[galCur];if(!g)return;
+  const nav=GAL.length>1?`<div class="gal-nav"><button class="enq" type="button" data-step="-1" style="margin-top:0"${galCur===0?' disabled':''}>‹ Previous</button>
+    <span class="gal-n">${galCur+1} of ${GAL.length}</span>
+    <button class="enq" type="button" data-step="1" style="margin-top:0"${galCur===GAL.length-1?' disabled':''}>Next ›</button></div>`:'';
   document.getElementById('lbInfo').innerHTML=`<span class="set">Gallery</span><h3 id="lbTitle">${esc(g.title)}</h3>
-    ${g.description?`<p class="desc">${esc(g.description)}</p>`:''}${GAL.length>1?`<span class="gal-n">${k+1} of ${GAL.length} · use the arrows or swipe for more</span>`:''}`;
+    ${g.description?`<p class="desc">${esc(g.description)}</p>`:''}${nav}`;
 }
 function openGallery(ix){
-  lbMode='gallery';lbCount=GAL.length;
-  lbTrack.innerHTML=GAL.map(g=>g.photo?`<div class="slide"><img src="${esc(img(g.photo))}" alt="${esc(g.title)}" loading="lazy"></div>`
-    :`<div class="slide drawn">${[0,1,2].map(()=>F(kitFor(g.title))).join('')}</div>`).join('');
-  document.getElementById('lbThumbs').innerHTML='';
-  document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=GAL.length<2;
-  document.getElementById('lbCounter').textContent=GAL.length>1?`${ix+1} / ${GAL.length}`:'';
-  galleryInfo(ix);
-  if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','');
+  const g=GAL[ix];if(!g)return;
+  lbMode='gallery';galCur=ix;
+  const ph=photosOf(g);
+  lbCount=Math.max(ph.length,1);
+  lbTrack.innerHTML=ph.length?ph.map((p,k)=>`<div class="slide"><img src="${esc(p)}" alt="${esc(g.title)}, photo ${k+1} of ${ph.length}"></div>`).join('')
+    :`<div class="slide drawn">${[0,1,2].map(()=>F(kitFor(g.title))).join('')}</div>`;
+  document.getElementById('lbThumbs').innerHTML=ph.length>1?ph.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}"${k===0?' aria-current="true"':''}><img src="${esc(p)}" alt="" loading="lazy"></button>`).join(''):'';
+  document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=ph.length<2;
+  document.getElementById('lbCounter').textContent=ph.length>1?`1 / ${ph.length}`:'';
+  galleryInfo();
+  lbTrack.style.scrollBehavior='auto';lbTrack.scrollLeft=0;
+  requestAnimationFrame(()=>{lbTrack.scrollLeft=0;setTimeout(()=>{lbTrack.scrollLeft=0;lbTrack.style.scrollBehavior='';},60);});
+  if(!lb.open){if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','');}
   document.documentElement.classList.add('lb-open');
-  lbTrack.style.scrollBehavior='auto';lbTrack.scrollLeft=ix*lbTrack.clientWidth;
-  requestAnimationFrame(()=>{lbTrack.scrollLeft=ix*lbTrack.clientWidth;lbTrack.style.scrollBehavior='';});
 }
+document.getElementById('lbInfo').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b&&lbMode==='gallery')openGallery(galCur+(+b.dataset.step));});
 document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.gal-tile');if(b)openGallery(+b.dataset.g);});
 
 let EMAIL='ric@shootfirstmedia.co.uk';

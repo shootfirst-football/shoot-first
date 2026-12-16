@@ -67,8 +67,14 @@ content:
         label: Description, shown when the photo is opened (optional)
         type: text
       - name: photo
-        label: Photo (any shape, it's cropped to a square thumbnail automatically. Around 2000px wide keeps the page fast)
+        label: Thumbnail photo, shown in the gallery grid (any shape, it's cropped to a square automatically. Around 2000px wide keeps the page fast)
         type: image
+      - name: more_photos
+        label: More photos, shown when the item is opened (up to 12)
+        type: image
+        options:
+          multiple:
+            max: 12
 
   - name: settings
     label: Site settings
