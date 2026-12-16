@@ -211,9 +211,61 @@ dialog.lb::backdrop{background:rgba(14,18,8,.45);-webkit-backdrop-filter:blur(10
 @media (hover:none){.gal-tile .cap{opacity:1;transform:none;padding-top:28px;font-size:14px}}
 .gal-more{display:flex;justify-content:center;margin-top:28px}
 .gal-more[hidden]{display:none}
+/* gallery photo viewer */
+dialog.gv{width:min(1400px,96vw);height:min(94vh,1000px);height:min(94dvh,1000px);max-width:none;max-height:none;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+dialog.gv[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog.gv::backdrop{background:rgba(10,12,8,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gv-stage{position:relative;overflow:hidden;background:#11140d;touch-action:none;user-select:none;-webkit-user-select:none}
+.gv-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px}
+.gv-frame img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in;transition:transform .3s cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none}
+.gv-stage.zoomed .gv-frame img{cursor:zoom-out}
+.gv-stage.panning .gv-frame img{transition:none}
+.gv-drawn{display:flex;align-items:flex-end;justify-content:center;width:min(560px,90%);aspect-ratio:4/3;padding:12% 6% 6%;border-radius:14px;background:linear-gradient(160deg,var(--lime),var(--lime-deep))}
+.gv-drawn svg{width:30%;height:auto;margin-inline:-2%}
+.gv-btn{position:absolute;z-index:2;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1f2418;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);transition:transform .2s,opacity .2s}
+.gv-btn:hover{transform:scale(1.08)}
+.gv-btn:disabled{opacity:.25;cursor:default;transform:none}
+.gv-close{top:14px;right:14px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1}
+.gv-arrow{top:50%;width:50px;height:50px;border-radius:50%;font-size:30px;line-height:1;translate:0 -50%}
+.gv-arrow.prev{left:14px}.gv-arrow.next{right:14px}
+.gv-stage.zoomed .gv-arrow{opacity:0;pointer-events:none}
+.gv-pill{position:absolute;z-index:2;bottom:14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;background:rgba(20,24,16,.78);color:#fff;padding:6px 11px;border-radius:999px;pointer-events:none;transition:opacity .5s}
+.gv-pill:empty{display:none}
+.gv-count{left:50%;translate:-50% 0}
+.gv-hint{left:14px}
+.gv-hint.fade{opacity:0}
+.gv-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px 24px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.gv-text{min-width:0}
+.gv-tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:#fff;padding:3px 8px;border-radius:4px}
+.gv-text h3{font-size:clamp(22px,2.4vw,30px);margin-top:6px}
+.gv-text p{color:var(--muted);font-size:14px;margin-top:4px;max-width:70ch}
+.gv-text p:empty{display:none}
+.gv-thumbs{display:flex;gap:6px;overflow-x:auto;max-width:360px;padding:2px}
+.gv-thumbs:empty{display:none}
+.gv-thumbs button{flex:0 0 52px;height:52px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--paper);opacity:.6;transition:opacity .2s,border-color .2s}
+.gv-thumbs button[aria-current]{opacity:1;border-color:var(--lime)}
+.gv-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.gv-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.gv-link{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.gv-link:hover{color:var(--lime-deep)}
+.gv-link[hidden]{display:none}
+.gv-teams{display:flex;align-items:center;gap:10px}
+.gv-teams span{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.gv-team{font:500 14px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;background:none;border:1.5px solid var(--lime);color:var(--lime-deep);padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.gv-team:hover:not(:disabled){background:var(--lime);color:#fff}
+.gv-team:disabled{opacity:.35;cursor:default;border-color:var(--line);color:var(--muted)}
+:root[data-theme="dark"] .gv-team{color:var(--lime)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gv-team{color:var(--lime)}}
+@media (max-width:760px){
+  dialog.gv{width:100vw;height:100vh;height:100dvh;border-radius:0}
+  .gv-bar{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+  .gv-thumbs{max-width:none}
+  .gv-actions{flex-direction:row;justify-content:space-between;align-items:center}
+  .gv-arrow{width:42px;height:42px;font-size:26px}
+  .gv-arrow.prev{left:8px}.gv-arrow.next{right:8px}
+  .gv-frame{padding:6px}
+}
 .lb-info .gal-n{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.gal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-.gal-nav .enq:disabled{opacity:.35;cursor:default;background:none;color:var(--muted);border-color:var(--line)}
 .gal-count{position:absolute;top:10px;right:10px;z-index:1;font-family:var(--f-mono);font-size:12px;background:rgba(20,24,16,.72);color:#fff;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
 .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
 
@@ -718,6 +770,25 @@ footer img{width:170px;height:auto}
   </section>
 </main>
 
+<dialog class="gv" id="gv" aria-labelledby="gvTitle">
+  <div class="gv-stage" id="gvStage">
+    <div class="gv-frame" id="gvFrame"></div>
+    <button class="gv-btn gv-close" id="gvClose" type="button" aria-label="Close">&times;</button>
+    <button class="gv-btn gv-arrow prev" id="gvPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <button class="gv-btn gv-arrow next" id="gvNext" type="button" aria-label="Next photo">&#8250;</button>
+    <span class="gv-pill gv-hint" id="gvHint"></span>
+    <span class="gv-pill gv-count" id="gvCount"></span>
+  </div>
+  <div class="gv-bar">
+    <div class="gv-text"><span class="gv-tag">Gallery</span><h3 id="gvTitle"></h3><p id="gvDesc"></p></div>
+    <div class="gv-thumbs" id="gvThumbs"></div>
+    <div class="gv-actions">
+      <a class="gv-link" id="gvFull" href="#" target="_blank" rel="noopener">View full size ↗</a>
+      <div class="gv-teams"><button class="gv-team" type="button" data-step="-1">‹ Previous</button><span id="gvTeamN"></span><button class="gv-team" type="button" data-step="1">Next ›</button></div>
+    </div>
+  </div>
+</dialog>
+
 <div class="of-mbar" id="mbar"><div><span>Estimated total</span><strong id="mtotal">£0</strong></div><button type="button" class="btn btn-lime" id="mReview">Review &amp; send</button></div>
 <dialog class="lb" id="lb" aria-labelledby="lbTitle">
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
@@ -958,33 +1029,109 @@ function moreGallery(){
   document.getElementById('galMoreWrap').hidden=galShown>=GAL.length;
 }
 document.getElementById('galMore').addEventListener('click',moreGallery);
-let galCur=0;
-function galleryInfo(){
-  const g=GAL[galCur];if(!g)return;
-  const nav=GAL.length>1?`<div class="gal-nav"><button class="enq" type="button" data-step="-1" style="margin-top:0"${galCur===0?' disabled':''}>‹ Previous</button>
-    <span class="gal-n">${galCur+1} of ${GAL.length}</span>
-    <button class="enq" type="button" data-step="1" style="margin-top:0"${galCur===GAL.length-1?' disabled':''}>Next ›</button></div>`:'';
-  document.getElementById('lbInfo').innerHTML=`<span class="set">Gallery</span><h3 id="lbTitle">${esc(g.title)}</h3>
-    ${g.description?`<p class="desc">${esc(g.description)}</p>`:''}${nav}`;
-}
-function openGallery(ix){
-  const g=GAL[ix];if(!g)return;
-  lbMode='gallery';galCur=ix;
-  const ph=photosOf(g);
-  lbCount=Math.max(ph.length,1);
-  lbTrack.innerHTML=ph.length?ph.map((p,k)=>`<div class="slide"><img src="${esc(p)}" alt="${esc(g.title)}, photo ${k+1} of ${ph.length}"></div>`).join('')
-    :`<div class="slide drawn">${[0,1,2].map(()=>F(kitFor(g.title))).join('')}</div>`;
-  document.getElementById('lbThumbs').innerHTML=ph.length>1?ph.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}"${k===0?' aria-current="true"':''}><img src="${esc(p)}" alt="" loading="lazy"></button>`).join(''):'';
-  document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=ph.length<2;
-  document.getElementById('lbCounter').textContent=ph.length>1?`1 / ${ph.length}`:'';
-  galleryInfo();
-  lbTrack.style.scrollBehavior='auto';lbTrack.scrollLeft=0;
-  requestAnimationFrame(()=>{lbTrack.scrollLeft=0;setTimeout(()=>{lbTrack.scrollLeft=0;lbTrack.style.scrollBehavior='';},60);});
-  if(!lb.open){if(typeof lb.showModal==='function')lb.showModal();else lb.setAttribute('open','');}
+/* ---------- gallery photo viewer ---------- */
+const gv=document.getElementById('gv'),gvStage=document.getElementById('gvStage'),gvFrame=document.getElementById('gvFrame');
+const GV_ZOOM=2.5,gvTouchUI=matchMedia('(hover:none)').matches;
+let gvItem=0,gvPhoto=0,gvZoomed=false,gvBase=null,gvOrigin=[50,50],gvHintTimer=0;
+const gvPhotos=()=>photosOf(GAL[gvItem]||{});
+function openViewer(ix,photo){
+  gvItem=ix;gvPhoto=photo||0;renderViewer();
+  if(!gv.open){if(typeof gv.showModal==='function')gv.showModal();else gv.setAttribute('open','');}
   document.documentElement.classList.add('lb-open');
 }
-document.getElementById('lbInfo').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b&&lbMode==='gallery')openGallery(galCur+(+b.dataset.step));});
-document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.gal-tile');if(b)openGallery(+b.dataset.g);});
+function renderViewer(){
+  const g=GAL[gvItem];if(!g)return;
+  const ph=gvPhotos();
+  gvZoom(false);
+  gvFrame.innerHTML=ph.length?`<img src="${esc(ph[gvPhoto])}" alt="${esc(g.title)}${ph.length>1?`, photo ${gvPhoto+1} of ${ph.length}`:''}" draggable="false">`
+    :`<div class="gv-drawn" aria-hidden="true">${[0,1,2].map(()=>F(kitFor(g.title))).join('')}</div>`;
+  document.getElementById('gvTitle').textContent=g.title;
+  document.getElementById('gvDesc').textContent=g.description||'';
+  document.getElementById('gvCount').textContent=ph.length>1?`${gvPhoto+1} / ${ph.length}`:'';
+  document.getElementById('gvThumbs').innerHTML=ph.length>1?ph.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Photo ${k+1}"${k===gvPhoto?' aria-current="true"':''}><img src="${esc(p)}" alt="" loading="lazy"></button>`).join(''):'';
+  const full=document.getElementById('gvFull');full.hidden=!ph.length;if(ph.length)full.href=ph[gvPhoto];
+  const atStart=gvItem===0&&gvPhoto===0,atEnd=gvItem===GAL.length-1&&gvPhoto>=Math.max(ph.length,1)-1;
+  const many=ph.length>1||GAL.length>1;
+  ['gvPrev','gvNext'].forEach(id=>document.getElementById(id).hidden=!many);
+  document.getElementById('gvPrev').disabled=atStart;document.getElementById('gvNext').disabled=atEnd;
+  document.getElementById('gvTeamN').textContent=GAL.length>1?`${gvItem+1} of ${GAL.length}`:'';
+  gv.querySelectorAll('.gv-team').forEach(b=>{b.hidden=GAL.length<2;b.disabled=+b.dataset.step<0?gvItem===0:gvItem===GAL.length-1;});
+  const hint=document.getElementById('gvHint');clearTimeout(gvHintTimer);hint.classList.remove('fade');
+  hint.textContent=ph.length?(gvTouchUI?'Double-tap to zoom':'Click to zoom'):'';
+  gvHintTimer=setTimeout(()=>hint.classList.add('fade'),2500);
+  // load the neighbouring photos in the background
+  [ph[gvPhoto+1],ph[gvPhoto-1]].filter(Boolean).forEach(s=>{const i=new Image();i.src=s;});
+}
+function gvStep(d){
+  const n=Math.max(gvPhotos().length,1),p=gvPhoto+d;
+  if(p<0){if(gvItem>0){gvItem--;gvPhoto=Math.max(gvPhotos().length,1)-1;renderViewer();}return;}
+  if(p>=n){if(gvItem<GAL.length-1){gvItem++;gvPhoto=0;renderViewer();}return;}
+  gvPhoto=p;renderViewer();
+}
+function gvSetOrigin(x,y){
+  if(!gvBase)return;
+  const ox=Math.min(100,Math.max(0,x)),oy=Math.min(100,Math.max(0,y));gvOrigin=[ox,oy];
+  const img=gvFrame.querySelector('img');if(img)img.style.transformOrigin=`${ox}% ${oy}%`;
+}
+function gvZoom(on,cx,cy){
+  const img=gvFrame.querySelector('img');
+  if(!img){gvZoomed=false;gvStage.classList.remove('zoomed');return;}
+  gvZoomed=on;gvStage.classList.toggle('zoomed',on);
+  if(on){
+    gvBase=img.getBoundingClientRect();
+    gvSetOrigin((cx-gvBase.left)/gvBase.width*100,(cy-gvBase.top)/gvBase.height*100);
+    img.style.transform=`scale(${GV_ZOOM})`;
+    document.getElementById('gvHint').classList.add('fade');
+  } else {img.style.transform='';gvBase=null;}
+}
+// pointer handling: mouse click zooms and hover pans; touch double-tap zooms, drag pans, swipe changes photo
+let gvDown=null,gvLastTap=0;
+gvStage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  gvDown={x:e.clientX,y:e.clientY,t:Date.now(),o:gvOrigin.slice(),type:e.pointerType};
+  if(e.pointerType!=='mouse'){try{gvStage.setPointerCapture(e.pointerId);}catch(_){}}
+});
+gvStage.addEventListener('pointermove',e=>{
+  if(!gvZoomed||!gvBase)return;
+  if(e.pointerType==='mouse'){gvSetOrigin((e.clientX-gvBase.left)/gvBase.width*100,(e.clientY-gvBase.top)/gvBase.height*100);return;}
+  if(!gvDown)return;
+  gvStage.classList.add('panning');
+  const k=GV_ZOOM/(GV_ZOOM-1);
+  gvSetOrigin(gvDown.o[0]-(e.clientX-gvDown.x)/gvBase.width*100*k,gvDown.o[1]-(e.clientY-gvDown.y)/gvBase.height*100*k);
+});
+gvStage.addEventListener('pointerup',e=>{
+  const d=gvDown;gvDown=null;gvStage.classList.remove('panning');
+  if(!d||e.target.closest('button'))return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y,moved=Math.hypot(dx,dy);
+  const img=gvFrame.querySelector('img'),r=img&&img.getBoundingClientRect();
+  const onImg=!!r&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+  if(d.type==='mouse'){
+    if(moved>6)return;
+    if(gvZoomed)gvZoom(false);else if(onImg)gvZoom(true,e.clientX,e.clientY);
+    return;
+  }
+  if(!gvZoomed&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){gvStep(dx<0?1:-1);return;}
+  if(moved<12){
+    const now=Date.now();
+    if(now-gvLastTap<320){gvLastTap=0;if(gvZoomed)gvZoom(false);else if(onImg)gvZoom(true,e.clientX,e.clientY);}
+    else gvLastTap=now;
+  }
+});
+gvStage.addEventListener('pointercancel',()=>{gvDown=null;gvStage.classList.remove('panning');});
+document.getElementById('gvPrev').addEventListener('click',()=>gvStep(-1));
+document.getElementById('gvNext').addEventListener('click',()=>gvStep(1));
+document.getElementById('gvClose').addEventListener('click',()=>gv.close());
+document.getElementById('gvThumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gvPhoto=+b.dataset.k;renderViewer();}});
+gv.querySelectorAll('.gv-team').forEach(b=>b.addEventListener('click',()=>{const n=gvItem+(+b.dataset.step);if(GAL[n]){gvItem=n;gvPhoto=0;renderViewer();}}));
+gv.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){e.preventDefault();gvStep(1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();gvStep(-1);}
+});
+gv.addEventListener('cancel',e=>{if(gvZoomed){e.preventDefault();gvZoom(false);}});   // Esc zooms out first
+gv.addEventListener('click',e=>{if(e.target===gv)gv.close();});                     // click outside closes
+gv.addEventListener('close',()=>{gvZoom(false);document.documentElement.classList.remove('lb-open');});
+addEventListener('resize',()=>{if(gvZoomed)gvZoom(false);});
+document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.gal-tile');if(b)openViewer(+b.dataset.g);});
 
 let EMAIL='ric@shootfirstmedia.co.uk';
 function applySettings(s){
