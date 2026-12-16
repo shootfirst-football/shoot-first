@@ -352,6 +352,26 @@ label small{font-weight:400;color:var(--muted)}
 .of-mbar .btn{padding:12px 18px;font-size:15px}
 @media(min-width:980px){.of-mbar{display:none}}
 @media(max-width:979px){.commission{padding-bottom:110px}}
+/* reference photos */
+.of .refs{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}
+.of .refadd{display:inline-flex;position:relative;cursor:pointer}
+.of .refadd input{position:absolute;opacity:0;width:1px;height:1px;padding:0;pointer-events:none}
+.of .refadd span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px dashed var(--lime);color:var(--lime-deep);font:500 16px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;background:var(--card);transition:background .2s,color .2s}
+.of .refadd:hover span{background:var(--lime);color:#fff;border-style:solid}
+.of .refadd input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
+:root[data-theme="dark"] .of .refadd span{color:var(--lime)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .of .refadd span{color:var(--lime)}}
+.of .refs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:12px}
+.of .refs-list:empty{display:none}
+.of .ref{position:relative;margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.of .ref img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.of .ref figcaption{font-family:var(--f-mono);font-size:11px;color:var(--muted);padding:5px 7px}
+.of .ref.busy{aspect-ratio:1;display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;color:var(--muted);background:var(--lime-wash)}
+.of .refdel{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(20,24,16,.75);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.of .refdel:hover{background:#c8372b}
+/* human check */
+.of .cf-box{margin-top:14px}
+.of .cf-box:empty{display:none}
 
 footer{background:var(--bar);color:#d8dccf}
 footer .wrap{padding-block:44px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:14px;align-items:flex-start}
@@ -540,6 +560,14 @@ footer img{width:170px;height:auto}
       <label class="f" style="margin-top:18px">Your team's name <input class="inp" name="customteam" id="customteam" placeholder="e.g. Red Lion FC Sunday XI" autocomplete="off"><span class="errmsg"></span></label>
       <div class="kd" id="designer"></div>
     </div>
+
+    <div class="refs">
+      <h3>Reference photos <span class="pill">Optional · up to 4</span></h3>
+      <p class="sub" style="margin:-4px 0 12px">Photos of the kit, a club badge, or the player you'd like painted. Big photos are resized automatically.</p>
+      <label class="refadd"><input type="file" id="refInput" accept="image/*" multiple><span>+ Add photos</span></label>
+      <div class="refs-list" id="refList"></div>
+      <p class="errmsg" id="refErr" role="alert"></p>
+    </div>
   </section>
 
   <!-- ===== Squad (team) ===== -->
@@ -646,6 +674,7 @@ footer img{width:170px;height:auto}
     <dl id="lines"></dl>
     <div class="total"><span>Estimated total</span><strong id="total">£0</strong></div>
     <p class="fine" id="fine"></p>
+    <div id="cfTurnstile" class="cf-box"></div>
     <button type="button" class="btn btn-lime of-submit" id="submit">Send order request</button>
     <p class="fine">You won't pay anything now. I'll email to confirm the price, then send photos of the finished painting and a secure card payment link.</p>
     <p class="formerr" id="formErr" role="alert"></p>
@@ -917,6 +946,10 @@ const CONFIG = {
   phpUrl: 'https://supervelocita.uno/subbuteo/order-mail.php',  // your own mailer, e.g. 'https://your-webspace.co.uk/order-mail.php'
   web3formsKey: '',    // or a Web3Forms access key (web3forms.com)
   formspreeUrl: '',
+  // Cloudflare Turnstile human check: paste your SITE key here (the secret key goes in order-mail.php).
+  // Leave empty to switch the check off.
+  turnstileSiteKey: '0x4AAAAAAGyeDURr6pXVk9pG',
+  debug: false,        // true shows the mailer's error message under the Send button
   kitCreatorUrl: '/kit-creator/',       // link included in emails so you can open the exact kit
   currency: '£',
   prices: {
@@ -1160,6 +1193,7 @@ function title(){
 }
 function summary(){
   const q=quote();
+  if(refs.length)q.lines.push([`${refs.length} reference photo${refs.length>1?'s':''}`,'included']);
   document.getElementById('lines').innerHTML=q.lines.map(([t,v])=>`<dt>${esc(t)}</dt><dd>${typeof v==='number'?money(v):esc(v)}</dd>`).join('');
   const t=money(q.total)+(q.postQuoted?' + postage':'');
   document.getElementById('total').textContent=t;document.getElementById('mtotal').textContent=t;
@@ -1248,6 +1282,62 @@ function kitPng(slot){
   g.imageSmoothingEnabled=false;g.drawImage(f,30,20,104*sc,151*sc);
   return c.toDataURL('image/png').split(',')[1];
 }
+/* ---------- reference photos ---------- */
+const REF={max:4,maxPx:3000,maxBytes:2000000};   // 2 MB per photo keeps 4 photos inside PHP's usual 8 MB upload limit
+const refs=[]; let refBusy=0;
+const fmtMB=b=>(b/1048576).toFixed(b<1048576?2:1)+' MB';
+function decodeImage(file){
+  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{URL.revokeObjectURL(u);res(im);};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'));};im.src=u;});
+}
+const toBlob=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+async function shrink(file){
+  const im=await decodeImage(file);
+  let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw new Error('decode');
+  let s=Math.min(1,REF.maxPx/Math.max(w,h));
+  for(let pass=0;pass<8;pass++){
+    const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    for(const q of [0.9,0.82,0.74,0.66]){const b=await toBlob(c,q);if(b&&b.size<=REF.maxBytes)return {blob:b,w:c.width,h:c.height};}
+    s*=0.85;
+  }
+  throw new Error('size');
+}
+function renderRefs(){
+  const L=document.getElementById('refList');
+  L.innerHTML=refs.map((r,i)=>`<figure class="ref"><img src="${r.url}" alt="Reference photo ${i+1}"><figcaption>${r.w}×${r.h} · ${fmtMB(r.blob.size)}</figcaption><button type="button" class="refdel" data-i="${i}" aria-label="Remove photo ${i+1}">×</button></figure>`).join('')
+    +(refBusy?`<div class="ref busy">Resizing…</div>`.repeat(refBusy):'');
+  document.querySelector('.refadd').classList.toggle('hide',refs.length+refBusy>=REF.max);
+  document.getElementById('submit').disabled=refBusy>0;
+}
+document.getElementById('refList').addEventListener('click',e=>{const b=e.target.closest('.refdel');if(!b)return;const r=refs.splice(+b.dataset.i,1)[0];URL.revokeObjectURL(r.url);renderRefs();summary();});
+document.getElementById('refInput').addEventListener('change',async e=>{
+  const err=document.getElementById('refErr');err.textContent='';
+  const files=[...e.target.files];e.target.value='';
+  const room=REF.max-refs.length-refBusy;
+  if(files.length>room)err.textContent=`You can add up to ${REF.max} photos, so only the first ${Math.max(room,0)} were added.`;
+  const bad=[],pick=files.slice(0,Math.max(room,0));
+  refBusy+=pick.length;renderRefs();
+  const done=await Promise.all(pick.map(f=>shrink(f).catch(()=>{bad.push(f.name);return null;})));
+  refBusy-=pick.length;
+  done.forEach(r=>{if(r){r.url=URL.createObjectURL(r.blob);refs.push(r);}});
+  renderRefs();
+  if(bad.length)err.textContent=`Couldn't read ${bad.join(', ')}. Please use a JPEG or PNG photo.`;
+  summary();
+});
+
+/* ---------- Cloudflare Turnstile ---------- */
+const pageLoaded=Date.now();
+let draftRestored=false;   // a returning customer's saved order can be sent straight away
+let cfToken='',cfWidget=null;
+function cfReset(){cfToken='';try{if(cfWidget!==null&&window.turnstile)turnstile.reset(cfWidget);}catch(e){}}
+if(CONFIG.turnstileSiteKey){
+  window.sfTurnstileReady=()=>{try{cfWidget=turnstile.render('#cfTurnstile',{sitekey:CONFIG.turnstileSiteKey,theme:'auto',size:'flexible',
+    callback:t=>{cfToken=t;const fe=document.getElementById('formErr');if(fe.dataset.waiting){fe.textContent='';delete fe.dataset.waiting;}},
+    'expired-callback':()=>{cfToken='';},'error-callback':()=>{cfToken='';}});}catch(e){}};
+  const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sfTurnstileReady';s.async=true;s.defer=true;document.head.append(s);
+}
+
 function orderData(ref){
   const q=quote(),t=type(),S=[];
   const hx=(key,name)=>{const c=(PALS[key]||KIT).find(c=>c.name===name);return c?c.hex:null;};
@@ -1300,18 +1390,23 @@ function orderData(ref){
 async function send(){
   const errs=validate(),fe=document.getElementById('formErr');
   if(errs.length){fe.textContent=`Please check ${errs.length} highlighted field${errs.length>1?'s':''}.`;errs[0].scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>errs[0].focus({preventScroll:true}),350);return;}
-  fe.textContent='';
+  fe.textContent='';delete fe.dataset.waiting;
   if(form.elements.botcheck.checked)return;
+  if(CONFIG.phpUrl&&CONFIG.turnstileSiteKey&&!cfToken){fe.textContent='Please wait a moment for the security check under your order to finish, then press Send again.';fe.dataset.waiting='1';document.getElementById('cfTurnstile').scrollIntoView({behavior:'smooth',block:'center'});return;}
   const d=new Date(),ref='SF-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  const text=orderText(ref),q=quote();
+  let text=orderText(ref);const q=quote();
   const subject=`New ${type()==='team'?'team':'single figure'} order ${ref} – ${title()} – ${money(q.total)}`;
   const btn=document.getElementById('submit');btn.disabled=true;btn.textContent='Sending…';
-  let ok=false,demo=false;
+  let ok=false,demo=false,sendErr='';
   try{
     if(CONFIG.phpUrl){
-      const r=await fetch(CONFIG.phpUrl,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({subject,name:val('name'),email:val('email'),message:text,order:orderData(ref),botcheck:form.elements.botcheck.checked?'1':''})});
-      ok=(await r.json()).success===true;
+      const fd=new FormData();
+      fd.append('payload',JSON.stringify({subject,name:val('name'),email:val('email'),message:text,order:orderData(ref),botcheck:form.elements.botcheck.checked?'1':'',elapsed:draftRestored?999999:Date.now()-pageLoaded}));
+      if(cfToken)fd.append('cf_token',cfToken);
+      refs.forEach((r,i)=>fd.append('refs[]',r.blob,`reference-${i+1}.jpg`));
+      const r=await fetch(CONFIG.phpUrl,{method:'POST',headers:{Accept:'application/json'},body:fd});
+      const j=await r.json().catch(()=>({}));ok=j.success===true;
+      if(!ok&&j.message)sendErr=j.message;
     } else if(CONFIG.web3formsKey){
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({access_key:CONFIG.web3formsKey,subject,from_name:'Shoot First order form',name:val('name'),email:val('email'),replyto:val('email'),message:text})});
@@ -1323,8 +1418,12 @@ async function send(){
     } else {demo=true;ok=true;}
   }catch(e){ok=false;}
   btn.disabled=false;btn.textContent='Send order request';
-  if(!ok){fe.textContent="Sorry, that didn't send. Please check your connection and try again.";return;}
+  cfReset();   // each security check can only be used once
+  if(!ok&&/security check/i.test(sendErr)){fe.textContent='The security check failed. Please wait for it to show a tick, then press Send again.';return;}
+  if(!ok){fe.textContent=/photo/i.test(sendErr)?'Sorry, the photos were too large to send. Try removing one and sending again.':"Sorry, that didn't send. Please check your connection and try again."+(sendErr&&CONFIG.debug?' ('+sendErr+')':'');return;}
   try{localStorage.removeItem('sf-order');}catch(e){}
+  const nRefs=refs.length;refs.splice(0).forEach(r=>URL.revokeObjectURL(r.url));renderRefs();
+  if(nRefs)text+=`\n\nREFERENCE PHOTOS: ${nRefs} attached`;
   showDone(ref,text,demo);
 }
 function showDone(ref,text,demo){
@@ -1354,6 +1453,7 @@ function save(){
 function restore(){
   try{
     const d=JSON.parse(localStorage.getItem('sf-order')||'null');if(!d)return;
+    draftRestored=true;
     Object.assign(kits.outfield,d.kits.outfield);Object.assign(kits.gk,d.kits.gk);base=d.base||base;disc=d.disc||disc;extra=d.extra||0;players=d.players||[];captain=Number.isInteger(d.captain)?d.captain:-1;
     [...form.elements].forEach(el=>{if(!el.name||!(el.name in d.f))return;const v=d.f[el.name];
       if(el.type==='radio')el.checked=el.value===v;else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else el.value=v;});
