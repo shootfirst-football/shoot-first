@@ -1,5 +1,9 @@
 [
   {
+    "title": "Burton Albion",
+    "photo": "images/Burton-Albion.jpg"
+  },
+  {
     "title": "Steph Houghton MBE",
     "description": "Figure of former Man City player Steph Houghton",
     "photo": "images/Steph-Houghton.jpg"
@@ -148,5 +152,18 @@
     "title": "Diego Maradona",
     "description": "Figure of Diego Maradona based on his Boca Juniors days.",
     "photo": "images/Maradona-Boca.jpg"
+  },
+  {
+    "title": "Liverpool 19-20",
+    "description": "Players from the 2019-20 Premier League winning Liverpool team.",
+    "photo": "images/Hendo-front.jpg",
+    "more_photos": [
+      "images/ALiverpool_1920_both.jpg"
+    ]
+  },
+  {
+    "title": "KC Galaxy",
+    "description": "Fictional team painted for a client",
+    "photo": "images/kc-galaxy-complete.jpg"
   }
 ]
