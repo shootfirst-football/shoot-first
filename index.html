@@ -47,7 +47,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:10px;flex-wrap:wrap}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:20px;text-transform:uppercase;color:var(--lime)}
-.mark img{width:22px;height:22px;image-rendering:pixelated;border-radius:50%}
+.mark-ball{width:24px;height:24px;flex:none;display:block}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .nav ul a{position:relative;display:block;padding:8px 12px;text-decoration:none;font-family:var(--f-display);font-size:16px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
 .nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -478,7 +478,7 @@ footer img{width:170px;height:auto}
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="mark" href="#top"><img src="assets/favicon.png" alt="">Shoot First</a>
+    <a class="mark" href="#top"><svg class="mark-ball" viewBox="0 0 481.6056 481.6066" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M386.1083,390.8363l-.015-.349-95.804-25.208-4.113,6.394-1.657,2.578-47.807,74.327.37.453c-56.609-.773-110.725-24.143-149.499-64.568l2.018-.117,25.208-95.804-83.299-53.576-1.027.842c1.732-55.201,25.692-108.072,66.238-146.45l.016.349,95.804,25.209,4.113-6.395,1.657-2.577,47.807-74.328-.37-.453c56.609.774,110.725,24.144,149.499,64.569l-2.018.116-25.209,95.805,83.3,53.575,1.026-.842c-1.732,55.202-25.692,108.073-66.238,146.45M153.5303,16.3813C29.7813,64.5043-31.7417,204.3263,16.3813,328.0753c48.124,123.75,187.945,185.273,311.695,137.15,123.748-48.124,185.271-187.946,137.148-311.695C417.1003,29.7813,277.2793-31.7417,153.5303,16.3813"/><polygon points="308.5686 188.23 212.7706 163.019 159.1876 246.321 221.8626 323.034 314.1846 287.132 308.5686 188.23"/></g></svg>Shoot First</a>
     <ul>
       <li><a href="#shop">Available Teams</a></li>
       <li><a href="#gallery">Gallery</a></li>
@@ -815,7 +815,7 @@ footer img{width:170px;height:auto}
     </div>
     <div>
       <p class="eyebrow" style="color:#b9c0ab">Get in touch</p>
-      <div class="mail"><code id="mailaddr">ric@shootfirstmedia.co.uk</code><button class="copy" type="button" id="mailcopy">Copy</button></div>
+      <div class="mail"><code id="mailaddr">orders@subbuteocollectables.co.uk</code><button class="copy" type="button" id="mailcopy">Copy</button></div>
     </div>
     <div style="font-size:12px;max-width:40ch">© Shoot First. Subbuteo is a registered trademark of its owner. Shoot First is an independent painter and is not affiliated with it.</div>
   </div>
@@ -1144,7 +1144,7 @@ gv.addEventListener('close',()=>{gvZoom(false);document.documentElement.classLis
 addEventListener('resize',()=>{if(gvZoomed)gvZoom(false);});
 document.getElementById('shelf').addEventListener('click',e=>{const b=e.target.closest('.gal-tile');if(b)openViewer(+b.dataset.g);});
 
-let EMAIL='ric@shootfirstmedia.co.uk';
+let EMAIL='orders@subbuteocollectables.co.uk';
 function applySettings(s){
   if(!s)return;
   if(s.email){EMAIL=s.email;document.getElementById('mailaddr').textContent=s.email;}
