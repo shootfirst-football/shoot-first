@@ -1,7 +1,24 @@
 [
   {
+    "title": "Steph Houghton MBE",
+    "description": "Figure of former Man City player Steph Houghton",
+    "photo": "images/Steph-Houghton.jpg"
+  },
+  {
     "title": "Liverpool Legends",
     "photo": "images/LiverpoolLegends.jpg"
+  },
+  {
+    "title": "Reading",
+    "description": "A selection of Reading players",
+    "photo": "images/reading-insta.jpg"
+  },
+  {
+    "title": "Brentford ",
+    "photo": "images/brentford-insta.jpg",
+    "more_photos": [
+      "images/brentford-complete.jpg"
+    ]
   },
   {
     "title": "Figures for Admiral Fallow",
@@ -23,6 +40,16 @@
     ]
   },
   {
+    "title": "Arsenal Legends",
+    "description": "An assortment of legendary Arsenal players with a bonus Arsene Wenger complete with extra long coat.",
+    "photo": "images/Arsenallegends-Complete.jpg"
+  },
+  {
+    "title": "George Best",
+    "description": "A collection of George Best figures wearing the kits of all the teams he represented in his career.",
+    "photo": "images/GeorgeBest-Complete.jpg"
+  },
+  {
     "title": "'The One Show'",
     "description": "Painted several figures based on presenters of BBC's 'The One Show'. The TV show did a feature on Subbuteo and my figures were in the studio for the presenters to play with. Phil Tuffnell, Matt Baker and Chris Evans were among the list of presenters I painted.",
     "photo": "images/bbc-screenshot-07.jpg",
@@ -35,21 +62,12 @@
     ]
   },
   {
-    "title": "Arsenal Legends",
-    "description": "An assortment of legendary Arsenal players with a bonus Arsene Wenger complete with extra long coat.",
-    "photo": "images/Arsenallegends-Complete.jpg"
-  },
-  {
-    "title": "George Best",
-    "description": "A collection of George Best figures wearing the kits of all the teams he represented in his career.",
-    "photo": "images/GeorgeBest-Complete.jpg"
-  },
-  {
     "title": "Figure for Carla Humphrey",
     "description": "Figure painted for Carla Humphrey who played for Bristol City at the time.",
-    "photo": "images/CarlaHumphrey2.jpg",
+    "photo": "images/CarlaHumphrey.jpg",
     "more_photos": [
-      "images/43779323_1917314641898004_995342922459948234_n.jpg"
+      "images/43779323_1917314641898004_995342922459948234_n.jpg",
+      "images/CarlaHumphrey2.jpg"
     ]
   },
   {
@@ -58,7 +76,10 @@
   },
   {
     "title": "Tottenham Hostpur 16-17",
-    "photo": "images/spurs-16-17-completed2.jpg"
+    "photo": "images/spurs.jpg",
+    "more_photos": [
+      "images/spurs-16-17-completed2.jpg"
+    ]
   },
   {
     "title": "Women's FA Cup Subbuteo Sets",
@@ -102,5 +123,30 @@
       "images/close-up4.jpg",
       "images/ESPN_WC_BOX_LID.jpg"
     ]
+  },
+  {
+    "title": "Racing Post",
+    "description": "Painted a set containing 5 figures, including their predictions for top goal scorer, title winnter and team to be relegated.",
+    "photo": "images/IMG_7129.JPG",
+    "more_photos": [
+      "images/IMG_7128.JPG",
+      "images/IMG_7108.JPG"
+    ]
+  },
+  {
+    "title": "Agi & Sam - Topman",
+    "description": "Painted figures based on Agi & Sam's football inspired fashion range. These figures were used at their Topman launch.",
+    "photo": "images/preview.jpg",
+    "more_photos": [
+      "images/GQ 5RTs.png",
+      "images/edited-04.jpg",
+      "images/edited-02.jpg",
+      "images/edited-01.jpg"
+    ]
+  },
+  {
+    "title": "Diego Maradona",
+    "description": "Figure of Diego Maradona based on his Boca Juniors days.",
+    "photo": "images/Maradona-Boca.jpg"
   }
 ]
